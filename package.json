@@ -1,0 +1,21 @@
+{
+  "name": "somnath-jamadar-portfolio",
+  "version": "1.0.0",
+  "description": "Full-Stack Animated Portfolio for Somnath Jamadar with React, Express & SQLite Database",
+  "scripts": {
+    "dev:server": "cd server && node server.js",
+    "dev:client": "cd client && npm run dev",
+    "seed": "cd server && node db/seed.js",
+    "build": "cd client && npm run build"
+  },
+  "keywords": [
+    "portfolio",
+    "full-stack",
+    "react",
+    "spring-boot",
+    "sqlite",
+    "animated",
+    "somnath-jamadar"
+  ],
+  "author": "Somnath Jamadar"
+}

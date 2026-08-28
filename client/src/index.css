@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: rgba(220, 214, 203, 0.7);
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #F7F5F0;
+    color: #141619;
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Custom sleek scrollbar for light beige aesthetic */
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EFECE6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B8B2A6;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8E887B;
+  }
+}
+
+@layer utilities {
+  .bg-beige-main {
+    background-color: #F7F5F0;
+  }
+  .bg-beige-card {
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .bg-beige-soft {
+    background-color: #EFECE6;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 220, 209, 0.8);
+    box-shadow: 0 4px 20px -2px rgba(28, 25, 23, 0.03), 0 2px 6px -1px rgba(28, 25, 23, 0.02);
+  }
+
+  .glass-card-hover {
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: rgba(20, 22, 25, 0.25);
+    box-shadow: 0 16px 36px -8px rgba(28, 25, 23, 0.08), 0 4px 12px -2px rgba(28, 25, 23, 0.04);
+    transform: translateY(-3px);
+  }
+
+  .glass-dark-card {
+    background: #141619;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #282B32;
+    color: #F7F5F0;
+    box-shadow: 0 12px 30px -5px rgba(20, 22, 25, 0.25);
+  }
+
+  .bg-grid-pattern {
+    background-size: 32px 32px;
+    background-image: 
+      linear-gradient(to right, rgba(28, 25, 23, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 25, 23, 0.03) 1px, transparent 1px);
+  }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(rgba(28, 25, 23, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Infinite flowing marquee animation */
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* Animated pulse glow */
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.65; transform: scale(1.04); }
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 5s ease-in-out infinite;
+  }
+}
