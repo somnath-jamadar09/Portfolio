@@ -218,7 +218,7 @@ const seedData = async () => {
         degree: 'BE (Computer Engineering)',
         institution: 'SPPU University (Savitribai Phule Pune University)',
         duration: '2023 - Present',
-        score: 'CGPA: 7.95 / 10',
+        score: 'CGPA: 8.00+ / 10',
         details: 'Specialization in Software Engineering, Distributed Systems, Data Structures & Algorithms in Java, Database Management Systems, Computer Networks, and Operating Systems.'
       },
       {

@@ -2,18 +2,18 @@ export const resumeData = {
   profile: {
     name: 'Somnath Jamadar',
     title: 'Full-Stack & Backend Engineer | Java & Spring Boot Specialist',
-    headline: 'Final-year Computer Engineering student at SPPU (CGPA 7.95) crafting resilient distributed systems, high-throughput Spring Boot microservices, and responsive web applications.',
+    headline: 'Final-year Computer Engineering student at SPPU (CGPA 8.00+) crafting resilient distributed systems, high-throughput Spring Boot microservices, and responsive web applications.',
     email: 'jamadarsomnath0930@gmail.com',
     phone: '+91 9545737051',
     location: 'Pune, Maharashtra, India',
-    cgpa: '7.95',
+    cgpa: '8.00+',
     github_url: 'https://github.com/somnath-jamadar09',
     linkedin_url: 'https://www.linkedin.com/in/somnath-jamadar',
-    summary: 'Final-year Computer Engineering student at SPPU (CGPA 7.95) . Works with Core Java, Spring Boot, Spring MVC, Hibernate/JPA, and REST APIs on the backend, React.js on the frontend, and has a solid DSA-in-Java base. Reached the finals in two hackathons; interned in full stack development and machine learning.',
+    summary: 'Final-year Computer Engineering student at SPPU (CGPA 8.00+) . Works with Core Java, Spring Boot, Spring MVC, Hibernate/JPA, and REST APIs on the backend, React.js on the frontend, and has a solid DSA-in-Java base. Reached the finals in two hackathons; interned in full stack development and machine learning.',
     bio: 'Passionate Software Engineer specializing in scalable backend architectures, distributed systems, and modern full-stack web applications. Experienced in developing enterprise-grade systems with Spring Boot, ACID-compliant transactional flows, Redis caching, microservices, and React.js frontends. Reached national-level hackathon finals and delivered high-impact software solutions.'
   },
   stats: {
-    cgpa: '7.95 / 10.0',
+    cgpa: '8.00+ / 10.0',
     hackathons: '3x Finalist',
     projectsCount: '4+ Core',
     certificationsCount: 'Verified Proofs',
@@ -167,7 +167,7 @@ export const resumeData = {
       degree: 'BE (Computer Engineering)',
       institution: 'SPPU University (Savitribai Phule Pune University)',
       duration: '2023 - Present',
-      score: 'CGPA: 7.95 / 10',
+      score: 'CGPA: 8.00+ / 10',
       details: 'Specialization in Software Engineering, Distributed Systems, Data Structures & Algorithms in Java, Database Management Systems, Computer Networks, and Operating Systems.'
     },
     {

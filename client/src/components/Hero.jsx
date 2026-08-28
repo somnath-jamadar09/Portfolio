@@ -104,7 +104,7 @@ const Hero = ({ onOpenTerminal, profile, stats }) => {
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                   </span>
                   <span className="text-xs font-mono text-white/80 font-semibold">
-                    BE Computer Engineering @ SPPU (CGPA: {stats?.cgpa || '7.95'})
+                    BE Computer Engineering @ SPPU (CGPA: {stats?.cgpa || '8.00+'})
                   </span>
                 </div>
                 <div className="text-[11px] font-mono text-white/40 flex items-center justify-center sm:justify-start gap-2">
@@ -238,7 +238,7 @@ const Hero = ({ onOpenTerminal, profile, stats }) => {
                       <span className="font-semibold">SPPU CGPA</span>
                       <ShieldCheck className="w-3.5 h-3.5 text-white/40" />
                     </div>
-                    <div className="text-xl font-bold text-white tracking-tight">{profile?.cgpa || '7.95'} <span className="text-xs font-normal text-white/35">/ 10</span></div>
+                    <div className="text-xl font-bold text-white tracking-tight">{profile?.cgpa || '8.00+'} <span className="text-xs font-normal text-white/35">/ 10</span></div>
                     <div className="text-[10px] text-white/35 font-medium mt-0.5">BE Computer Engg</div>
                   </div>
 

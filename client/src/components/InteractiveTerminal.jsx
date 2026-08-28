@@ -70,7 +70,7 @@ Location: Pune, India | Email: jamadarsomnath0930@gmail.com | Phone: +91 9545737
 GitHub: https://github.com/somnath-jamadar09 | LinkedIn: https://www.linkedin.com/in/somnath-jamadar
 ========================================================================
 ACADEMICS:
-• BE Computer Engineering @ SPPU (2023-Present) -> CGPA: 7.95 / 10.0
+• BE Computer Engineering @ SPPU (2023-Present) -> CGPA: 8.00+ / 10.0
 • Class 12th HSC Board (2021-2022) — Completed
 • Class 10th SSC Board (2019-2020) — Completed
 
