@@ -116,7 +116,7 @@ const Skills = ({ skills = [] }) => {
   const domainPillars = [
     {
       title: 'Enterprise Backend & Microservices',
-      icon: <Server className="w-4 h-4 text-[#141619]" />,
+      icon: <Server className="w-4 h-4 text-white" />,
       score: 95,
       level: 'Production Grade',
       technologies: 'Spring Boot, Spring Security (JWT), Spring Data JPA, Hibernate, REST APIs',
@@ -124,7 +124,7 @@ const Skills = ({ skills = [] }) => {
     },
     {
       title: 'Distributed Concurrency & Caching',
-      icon: <Zap className="w-4 h-4 text-[#141619]" />,
+      icon: <Zap className="w-4 h-4 text-white" />,
       score: 90,
       level: 'Advanced Specialist',
       technologies: 'Redis Distributed Locks (SETNX), Optimistic Locking (@Version), ACID Guarantees',
@@ -132,7 +132,7 @@ const Skills = ({ skills = [] }) => {
     },
     {
       title: 'Modern Full-Stack & Frontend Engineering',
-      icon: <Layout className="w-4 h-4 text-[#141619]" />,
+      icon: <Layout className="w-4 h-4 text-white" />,
       score: 88,
       level: 'Proficient Builder',
       technologies: 'React.js, Next.js, JavaScript ES6+, TailwindCSS, REST Client Integration',
@@ -140,7 +140,7 @@ const Skills = ({ skills = [] }) => {
     },
     {
       title: 'Cloud Infrastructure & DevOps Workflows',
-      icon: <Cloud className="w-4 h-4 text-[#141619]" />,
+      icon: <Cloud className="w-4 h-4 text-white" />,
       score: 85,
       level: 'Hands-on Practitioner',
       technologies: 'AWS (EC2, S3, Lambda), Docker Containerization, GitHub Actions CI/CD, Linux Bash',
@@ -148,7 +148,7 @@ const Skills = ({ skills = [] }) => {
     },
     {
       title: 'AI Microservices & Applied Machine Learning',
-      icon: <Cpu className="w-4 h-4 text-[#141619]" />,
+      icon: <Cpu className="w-4 h-4 text-white" />,
       score: 86,
       level: 'AI Integrator',
       technologies: 'Gemini / OpenAI API Orchestration, TensorFlow, PyTorch, Pandas, Scikit-Learn',
@@ -157,27 +157,27 @@ const Skills = ({ skills = [] }) => {
   ];
 
   return (
-    <section id="skills" className="py-20 relative overflow-hidden bg-[#F7F5F0]">
+    <section id="skills" className="py-20 relative overflow-hidden bg-[#0A0A0A]">
       
       {/* Subtle Background Glows */}
-      <div className="absolute top-1/3 left-5 w-72 h-72 bg-[#E8E2D5]/40 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-10 right-5 w-72 h-72 bg-[#DDD6C7]/35 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/3 left-5 w-72 h-72 bg-white/[0.02] rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-10 right-5 w-72 h-72 bg-white/[0.02] rounded-full blur-[100px] pointer-events-none" />
 
       {/* Infinite Flowing Live Tech Marquee */}
-      <div className="mb-12 border-y border-[#DDD7CD] bg-[#EFECE6]/70 py-2.5 overflow-hidden select-none">
+      <div className="mb-12 border-y border-white/8 bg-[#161616]/70 py-2.5 overflow-hidden select-none">
         <div className="animate-marquee flex items-center gap-4">
           {[...marqueeTech, ...marqueeTech, ...marqueeTech].map((item, idx) => (
             <motion.div 
               key={idx} 
               whileHover={{ scale: 1.04 }}
-              className="flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#DDD7CD] shadow-2xs text-xs font-mono shrink-0 hover:border-[#141619] transition-all cursor-default"
+              className="flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#111111]/90 border border-white/8 shadow-2xs text-xs font-mono shrink-0 hover:border-white/20 transition-all cursor-default"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-              <span className="font-bold text-[#141619] text-xs">{item.name}</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#EAE6DE] text-[#24272E] font-medium border border-[#DDD7CD]">
+              <span className="font-bold text-white text-xs">{item.name}</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#1E1E1E] text-white/70 font-medium border border-white/8">
                 {item.badge}
               </span>
-              <span className="text-[10px] text-[#6B7280] hidden sm:inline">({item.desc})</span>
+              <span className="text-[10px] text-white/35 hidden sm:inline">({item.desc})</span>
             </motion.div>
           ))}
         </div>
@@ -187,20 +187,20 @@ const Skills = ({ skills = [] }) => {
         
         {/* Section Header */}
         <div className="text-center space-y-2.5 mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAE6DE] border border-[#DDD7CD] text-[#141619] text-xs font-mono font-semibold shadow-2xs">
-            <Zap className="w-3 h-3 text-[#141619]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E1E1E] border border-white/8 text-white text-xs font-mono font-semibold shadow-2xs">
+            <Zap className="w-3 h-3 text-white" />
             <span>Technical Ecosystem & Stack</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#141619] tracking-tight">
-            Skills & <span className="text-[#141619] underline decoration-[#B8B2A6] underline-offset-8 decoration-2">Tech Stack</span>
+          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
+            Skills & <span className="text-white underline decoration-white/20 underline-offset-8 decoration-2">Tech Stack</span>
           </h2>
-          <p className="text-[#4D515A] text-xs sm:text-sm max-w-xl mx-auto">
+          <p className="text-white/45 text-xs sm:text-sm max-w-xl mx-auto">
             Interactive, compact directory of production-tested frameworks, database engines, cloud services, and AI architectures.
           </p>
         </div>
 
         {/* View Mode Switcher, Quick Filters & Search Bar */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-3.5 mb-6 p-2 rounded-2xl bg-[#EFECE6]/80 border border-[#DDD7CD] backdrop-blur-sm">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-3.5 mb-6 p-2 rounded-2xl bg-[#161616]/80 border border-white/8 backdrop-blur-sm">
           
           {/* Mode Switcher Tabs with Framer Motion slide */}
           <div className="flex items-center gap-1 w-full lg:w-auto overflow-x-auto pb-1 lg:pb-0">
@@ -215,14 +215,14 @@ const Skills = ({ skills = [] }) => {
                 onClick={() => setViewMode(tab.id)}
                 className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold font-mono transition-all shrink-0 ${
                   viewMode === tab.id
-                    ? 'text-[#F7F5F0]'
-                    : 'text-[#4D515A] hover:text-[#141619] hover:bg-white/60'
+                    ? 'text-[#0A0A0A]'
+                    : 'text-white/45 hover:text-white hover:bg-white/8'
                 }`}
               >
                 {viewMode === tab.id && (
                   <motion.div
                     layoutId="activeSkillViewMode"
-                    className="absolute inset-0 bg-[#141619] rounded-xl shadow-xs"
+                    className="absolute inset-0 bg-white rounded-xl shadow-xs"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                   />
                 )}
@@ -235,7 +235,7 @@ const Skills = ({ skills = [] }) => {
           {/* Search and Level Filter */}
           <div className="flex items-center gap-2 w-full lg:w-auto">
             {/* Proficiency Filter Pills */}
-            <div className="hidden sm:flex items-center gap-1 bg-white p-1 rounded-xl border border-[#DDD7CD]">
+            <div className="hidden sm:flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/8">
               {[
                 { id: 'All', label: 'All' },
                 { id: '90', label: '90%+ Expert' },
@@ -246,8 +246,8 @@ const Skills = ({ skills = [] }) => {
                   onClick={() => setProficiencyFilter(f.id)}
                   className={`px-2 py-1 rounded-lg text-[10px] font-mono font-semibold transition-all ${
                     proficiencyFilter === f.id
-                      ? 'bg-[#141619] text-[#F7F5F0]'
-                      : 'text-[#6B7280] hover:text-[#141619]'
+                      ? 'bg-white text-[#0A0A0A]'
+                      : 'text-white/35 hover:text-white'
                   }`}
                 >
                   {f.label}
@@ -257,18 +257,18 @@ const Skills = ({ skills = [] }) => {
 
             {/* Instant Search Bar */}
             <div className="relative flex-1 lg:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#6B7280]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/35" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tech, tags (e.g. Redis)..."
-                className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white border border-[#DDD7CD] focus:border-[#141619] focus:ring-1 focus:ring-[#141619] text-xs text-[#141619] placeholder-[#8E887B] outline-none transition-all shadow-2xs"
+                className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white/[0.05] border border-white/8 focus:border-white/20 focus:ring-1 focus:ring-white/10 text-xs text-white/80 placeholder-white/25 outline-none transition-all shadow-2xs"
               />
               {searchQuery && (
                 <button 
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-[#6B7280] hover:text-[#141619]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-white/35 hover:text-white"
                 >
                   &times;
                 </button>
@@ -294,18 +294,18 @@ const Skills = ({ skills = [] }) => {
                   onClick={() => setActiveCategory(cat)}
                   className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold font-mono transition-all ${
                     isSelected
-                      ? 'bg-[#141619] text-[#F7F5F0] shadow-sm'
-                      : 'bg-white/90 text-[#383D47] hover:text-[#141619] hover:bg-[#F2EFE9] border border-[#DDD7CD] shadow-2xs'
+                      ? 'bg-white text-[#0A0A0A] shadow-sm'
+                      : 'bg-white/[0.04] text-white/55 hover:text-white hover:bg-white/8 border border-white/8 shadow-2xs'
                   }`}
                 >
-                  <span className={isSelected ? 'text-[#F7F5F0]' : 'text-[#141619]'}>
+                  <span className={isSelected ? 'text-[#0A0A0A]' : 'text-white/55'}>
                     {categoryIcons[cat] || <Sparkles className="w-3 h-3" />}
                   </span>
                   <span>{cat}</span>
                   <span className={`px-1.5 py-0.2 rounded-full text-[9px] ${
                     isSelected 
-                      ? 'bg-[#282B32] text-[#F7F5F0]' 
-                      : 'bg-[#EAE6DE] text-[#24272E]'
+                      ? 'bg-black/20 text-[#0A0A0A]' 
+                      : 'bg-white/6 text-white/50'
                   }`}>
                     {count}
                   </span>
@@ -328,7 +328,7 @@ const Skills = ({ skills = [] }) => {
                 <motion.div 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="col-span-full p-8 text-center rounded-2xl bg-white/80 border border-[#DDD7CD] text-[#6B7280] font-mono text-xs"
+                  className="col-span-full p-8 text-center rounded-2xl bg-white/8 border border-white/8 text-white/35 font-mono text-xs"
                 >
                   No matching technologies found for "{searchQuery}". Try clearing filters.
                 </motion.div>
@@ -347,24 +347,24 @@ const Skills = ({ skills = [] }) => {
                       transition={{ duration: 0.2, delay: index * 0.02 }}
                       whileHover={{ y: -3, scale: 1.015 }}
                       onClick={() => setSelectedSkill(skill)}
-                      className="group relative rounded-xl bg-white/95 border border-[#DDD7CD] hover:border-[#141619] p-3.5 backdrop-blur-sm transition-all duration-200 hover:shadow-md cursor-pointer flex flex-col justify-between overflow-hidden"
+                      className="group relative rounded-xl bg-[#111111] border border-white/8 hover:border-white/20 p-3.5 backdrop-blur-sm transition-all duration-200 hover:shadow-md cursor-pointer flex flex-col justify-between overflow-hidden"
                     >
                       {/* Top micro-accent line on hover */}
-                      <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#141619] opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="absolute top-0 left-0 right-0 h-0.5 bg-white opacity-0 group-hover:opacity-100 transition-opacity" />
 
                       <div className="space-y-2.5">
                         
                         {/* Header: Mini Icon + Name + Percentage Badge */}
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-7 h-7 rounded-lg bg-[#F7F5F0] border border-[#DDD7CD] flex items-center justify-center text-[#141619] group-hover:bg-[#141619] group-hover:text-[#F7F5F0] transition-colors shrink-0">
+                            <div className="w-7 h-7 rounded-lg bg-[#0A0A0A] border border-white/8 flex items-center justify-center text-white group-hover:bg-white/8 group-hover:text-white transition-colors shrink-0">
                               {categoryIcons[skill.category] || <Code2 className="w-3.5 h-3.5" />}
                             </div>
                             <div className="min-w-0">
-                              <h4 className="text-xs font-bold text-[#141619] truncate group-hover:text-stone-900">
+                              <h4 className="text-xs font-bold text-white truncate group-hover:text-white">
                                 {skill.name}
                               </h4>
-                              <p className="text-[9px] font-mono text-[#6B7280] truncate">
+                              <p className="text-[9px] font-mono text-white/35 truncate">
                                 {skill.category}
                               </p>
                             </div>
@@ -374,8 +374,8 @@ const Skills = ({ skills = [] }) => {
                           <div className="flex items-center gap-1 shrink-0">
                             <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md ${
                               isTopProficiency
-                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                : 'bg-[#EFECE6] text-[#141619] border border-[#DDD7CD]'
+                                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                : 'bg-[#161616] text-white border border-white/8'
                             }`}>
                               {skill.proficiency}%
                             </span>
@@ -383,13 +383,13 @@ const Skills = ({ skills = [] }) => {
                         </div>
 
                         {/* Animated Mini Progress Bar */}
-                        <div className="w-full bg-[#EAE6DE] rounded-full h-1 overflow-hidden">
+                        <div className="w-full bg-[#1E1E1E] rounded-full h-1 overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${skill.proficiency}%` }}
                             transition={{ duration: 0.8, ease: 'easeOut' }}
                             className={`h-full rounded-full ${
-                              isTopProficiency ? 'bg-[#141619]' : 'bg-[#4D515A]'
+                              isTopProficiency ? 'bg-white' : 'bg-white/45'
                             }`}
                           />
                         </div>
@@ -400,13 +400,13 @@ const Skills = ({ skills = [] }) => {
                             {tags.slice(0, 3).map((tag, i) => (
                               <span
                                 key={i}
-                                className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#F7F5F0] text-[#4D515A] border border-[#DDD7CD] truncate max-w-[120px]"
+                                className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#0A0A0A] text-white/45 border border-white/8 truncate max-w-[120px]"
                               >
                                 {tag.trim()}
                               </span>
                             ))}
                             {tags.length > 3 && (
-                              <span className="px-1 py-0.5 rounded text-[9px] font-mono bg-[#EAE6DE] text-[#6B7280]">
+                              <span className="px-1 py-0.5 rounded text-[9px] font-mono bg-[#1E1E1E] text-white/35">
                                 +{tags.length - 3}
                               </span>
                             )}
@@ -416,12 +416,12 @@ const Skills = ({ skills = [] }) => {
                       </div>
 
                       {/* Footer micro-details */}
-                      <div className="pt-2 mt-2 border-t border-[#F2EFE9] flex items-center justify-between text-[9px] font-mono text-[#6B7280]">
-                        <span className="flex items-center gap-1 text-emerald-700 font-medium">
+                      <div className="pt-2 mt-2 border-t border-white/6 flex items-center justify-between text-[9px] font-mono text-white/35">
+                        <span className="flex items-center gap-1 text-emerald-400 font-medium">
                           <CheckCircle2 className="w-2.5 h-2.5" />
                           {isTopProficiency ? 'Production' : 'Proficient'}
                         </span>
-                        <span className="text-[#141619] font-bold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+                        <span className="text-white font-bold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
                           View &rarr;
                         </span>
                       </div>
@@ -446,16 +446,16 @@ const Skills = ({ skills = [] }) => {
                   key={catName}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 sm:p-5 rounded-2xl bg-white/95 border border-[#DDD7CD] shadow-xs space-y-3.5"
+                  className="p-4 sm:p-5 rounded-2xl bg-[#111111] border border-white/8 shadow-xs space-y-3.5"
                 >
-                  <div className="flex items-center justify-between border-b border-[#EFECE6] pb-2.5">
+                  <div className="flex items-center justify-between border-b border-[#161616] pb-2.5">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-[#F7F5F0] border border-[#DDD7CD] text-[#141619]">
+                      <div className="p-1.5 rounded-lg bg-[#0A0A0A] border border-white/8 text-white">
                         {categoryIcons[catName] || <Sparkles className="w-4 h-4" />}
                       </div>
-                      <h3 className="text-sm font-bold font-display text-[#141619]">{catName}</h3>
+                      <h3 className="text-sm font-bold font-display text-white">{catName}</h3>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EFECE6] text-[#4D515A]">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#161616] text-white/45">
                       {catSkills.length} Technologies
                     </span>
                   </div>
@@ -466,19 +466,19 @@ const Skills = ({ skills = [] }) => {
                         key={skill.name}
                         whileHover={{ y: -2 }}
                         onClick={() => setSelectedSkill(skill)}
-                        className="p-2.5 rounded-xl bg-[#F7F5F0] hover:bg-white border border-[#DDD7CD] hover:border-[#141619] transition-all cursor-pointer space-y-1.5 shadow-2xs group"
+                        className="p-2.5 rounded-xl bg-[#0A0A0A] hover:bg-[#1A1A1A] border border-white/8 hover:border-white/20 transition-all cursor-pointer space-y-1.5 shadow-2xs group"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#141619] truncate group-hover:text-black">
+                          <span className="text-xs font-bold text-white truncate group-hover:text-black">
                             {skill.name}
                           </span>
-                          <span className="text-[9px] font-mono font-bold text-[#6B7280]">
+                          <span className="text-[9px] font-mono font-bold text-white/35">
                             {skill.proficiency}%
                           </span>
                         </div>
-                        <div className="w-full bg-[#EAE6DE] rounded-full h-1 overflow-hidden">
+                        <div className="w-full bg-[#1E1E1E] rounded-full h-1 overflow-hidden">
                           <div
-                            className="bg-[#141619] h-full rounded-full"
+                            className="bg-white h-full rounded-full"
                             style={{ width: `${skill.proficiency}%` }}
                           />
                         </div>
@@ -498,11 +498,11 @@ const Skills = ({ skills = [] }) => {
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="p-6 sm:p-8 rounded-2xl bg-white/95 border border-[#DDD7CD] shadow-xs space-y-6"
+            className="p-6 sm:p-8 rounded-2xl bg-[#111111] border border-white/8 shadow-xs space-y-6"
           >
             <div className="text-center max-w-lg mx-auto space-y-1">
-              <h3 className="text-sm font-bold text-[#141619] font-display">Interactive Technology Badge Cloud</h3>
-              <p className="text-[11px] text-[#6B7280] font-mono">Click or hover any badge to view proficiency & framework insights</p>
+              <h3 className="text-sm font-bold text-white font-display">Interactive Technology Badge Cloud</h3>
+              <p className="text-[11px] text-white/35 font-mono">Click or hover any badge to view proficiency & framework insights</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2 py-2">
@@ -518,13 +518,13 @@ const Skills = ({ skills = [] }) => {
                     onClick={() => setSelectedSkill(skill)}
                     className={`px-3 py-1.5 rounded-xl border font-mono text-xs transition-all flex items-center gap-1.5 cursor-pointer ${
                       isHovered
-                        ? 'bg-[#141619] text-[#F7F5F0] border-[#141619] shadow-md z-10'
-                        : 'bg-[#F7F5F0] text-[#141619] border-[#DDD7CD] hover:border-[#141619]'
+                        ? 'bg-white text-white border-white shadow-md z-10'
+                        : 'bg-[#0A0A0A] text-white border-white/8 hover:border-white'
                     }`}
                   >
                     <span className="font-bold">{skill.name}</span>
                     <span className={`text-[9px] px-1 py-0.2 rounded-md font-bold ${
-                      isHovered ? 'bg-[#282B32] text-[#F7F5F0]' : 'bg-[#EAE6DE] text-[#24272E]'
+                      isHovered ? 'bg-white/8 text-white' : 'bg-[#1E1E1E] text-white/70'
                     }`}>
                       {skill.proficiency}%
                     </span>
@@ -546,36 +546,36 @@ const Skills = ({ skills = [] }) => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
-                className="p-4 sm:p-5 rounded-2xl bg-white/95 border border-[#DDD7CD] hover:border-[#141619] shadow-xs hover:shadow-md transition-all space-y-3 flex flex-col justify-between"
+                className="p-4 sm:p-5 rounded-2xl bg-[#111111] border border-white/8 hover:border-white shadow-xs hover:shadow-md transition-all space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-2 rounded-xl bg-[#F7F5F0] border border-[#DDD7CD] text-[#141619]">
+                      <div className="p-2 rounded-xl bg-[#0A0A0A] border border-white/8 text-white">
                         {pillar.icon}
                       </div>
                       <div>
-                        <h3 className="text-xs font-bold text-[#141619]">{pillar.title}</h3>
-                        <span className="text-[10px] font-mono text-[#6B7280]">{pillar.level}</span>
+                        <h3 className="text-xs font-bold text-white">{pillar.title}</h3>
+                        <span className="text-[10px] font-mono text-white/35">{pillar.level}</span>
                       </div>
                     </div>
-                    <span className="text-sm font-bold font-mono text-[#141619]">{pillar.score}%</span>
+                    <span className="text-sm font-bold font-mono text-white">{pillar.score}%</span>
                   </div>
 
-                  <div className="w-full bg-[#EAE6DE] rounded-full h-1.5 overflow-hidden">
+                  <div className="w-full bg-[#1E1E1E] rounded-full h-1.5 overflow-hidden">
                     <div 
-                      className="bg-[#141619] h-full rounded-full"
+                      className="bg-white h-full rounded-full"
                       style={{ width: `${pillar.score}%` }}
                     />
                   </div>
 
-                  <p className="text-[11px] text-[#4D515A] leading-relaxed pt-1">
+                  <p className="text-[11px] text-white/45 leading-relaxed pt-1">
                     {pillar.highlight}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-[#EFECE6] text-[10px] font-mono text-[#6B7280]">
-                  <strong className="text-[#141619]">Stack:</strong> {pillar.technologies}
+                <div className="pt-2 border-t border-[#161616] text-[10px] font-mono text-white/35">
+                  <strong className="text-white">Stack:</strong> {pillar.technologies}
                 </div>
               </motion.div>
             ))}
@@ -583,34 +583,34 @@ const Skills = ({ skills = [] }) => {
         )}
 
         {/* Compact Highlights Banner */}
-        <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-[#EFECE6] border border-[#DDD7CD] grid grid-cols-1 sm:grid-cols-3 gap-4 shadow-2xs">
+        <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-[#161616] border border-white/8 grid grid-cols-1 sm:grid-cols-3 gap-4 shadow-2xs">
           <div className="flex items-start gap-2.5">
-            <div className="p-2 rounded-xl bg-white text-[#141619] border border-[#DDD7CD] shrink-0 shadow-2xs">
+            <div className="p-2 rounded-xl bg-white text-white border border-white/8 shrink-0 shadow-2xs">
               <Server className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-[#141619]">Spring Boot Microservices</h4>
-              <p className="text-[11px] text-[#4D515A] mt-0.5">Enterprise REST APIs, Spring Security JWT chains, Hibernate/JPA ORM.</p>
+              <h4 className="text-xs font-bold text-white">Spring Boot Microservices</h4>
+              <p className="text-[11px] text-white/45 mt-0.5">Enterprise REST APIs, Spring Security JWT chains, Hibernate/JPA ORM.</p>
             </div>
           </div>
 
           <div className="flex items-start gap-2.5">
-            <div className="p-2 rounded-xl bg-white text-[#141619] border border-[#DDD7CD] shrink-0 shadow-2xs">
-              <ShieldCheck className="w-4 h-4 text-emerald-700" />
+            <div className="p-2 rounded-xl bg-white text-white border border-white/8 shrink-0 shadow-2xs">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-[#141619]">Concurrency & Distributed Locks</h4>
-              <p className="text-[11px] text-[#4D515A] mt-0.5">Redis `SETNX` distributed locks, `@Version` optimistic locking, ACID flows.</p>
+              <h4 className="text-xs font-bold text-white">Concurrency & Distributed Locks</h4>
+              <p className="text-[11px] text-white/45 mt-0.5">Redis `SETNX` distributed locks, `@Version` optimistic locking, ACID flows.</p>
             </div>
           </div>
 
           <div className="flex items-start gap-2.5">
-            <div className="p-2 rounded-xl bg-white text-[#141619] border border-[#DDD7CD] shrink-0 shadow-2xs">
+            <div className="p-2 rounded-xl bg-white text-white border border-white/8 shrink-0 shadow-2xs">
               <Cloud className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-[#141619]">Cloud & Containers</h4>
-              <p className="text-[11px] text-[#4D515A] mt-0.5">AWS (EC2, S3), Azure AKS, Docker multi-stage builds, CI/CD pipelines.</p>
+              <h4 className="text-xs font-bold text-white">Cloud & Containers</h4>
+              <p className="text-[11px] text-white/45 mt-0.5">AWS (EC2, S3), Azure AKS, Docker multi-stage builds, CI/CD pipelines.</p>
             </div>
           </div>
         </div>
@@ -626,22 +626,22 @@ const Skills = ({ skills = [] }) => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 15 }}
               transition={{ duration: 0.2 }}
-              className="relative w-full max-w-md bg-white border border-[#DDD7CD] rounded-2xl shadow-2xl p-5 sm:p-6 space-y-4"
+              className="relative w-full max-w-md bg-white border border-white/8 rounded-2xl shadow-2xl p-5 sm:p-6 space-y-4"
             >
-              <div className="flex items-start justify-between border-b border-[#EFECE6] pb-3">
+              <div className="flex items-start justify-between border-b border-[#161616] pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-xl bg-[#F7F5F0] border border-[#DDD7CD] text-[#141619]">
+                  <div className="p-2.5 rounded-xl bg-[#0A0A0A] border border-white/8 text-white">
                     {categoryIcons[selectedSkill.category] || <Code2 className="w-5 h-5" />}
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-[#141619]">{selectedSkill.name}</h3>
-                    <span className="text-[11px] font-mono text-[#6B7280]">{selectedSkill.category}</span>
+                    <h3 className="text-base font-bold text-white">{selectedSkill.name}</h3>
+                    <span className="text-[11px] font-mono text-white/35">{selectedSkill.category}</span>
                   </div>
                 </div>
 
                 <button
                   onClick={() => setSelectedSkill(null)}
-                  className="p-1.5 rounded-lg bg-[#F7F5F0] hover:bg-[#EAE6DE] text-[#141619] border border-[#DDD7CD] text-xs font-bold"
+                  className="p-1.5 rounded-lg bg-[#0A0A0A] hover:bg-[#1E1E1E] text-white border border-white/8 text-xs font-bold"
                 >
                   &times;
                 </button>
@@ -650,31 +650,31 @@ const Skills = ({ skills = [] }) => {
               <div className="space-y-3 font-mono text-xs">
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-[#6B7280] text-[11px]">Evaluated Proficiency</span>
-                    <span className="font-bold text-[#141619] text-[11px]">{selectedSkill.proficiency}%</span>
+                    <span className="text-white/35 text-[11px]">Evaluated Proficiency</span>
+                    <span className="font-bold text-white text-[11px]">{selectedSkill.proficiency}%</span>
                   </div>
-                  <div className="w-full bg-[#EAE6DE] rounded-full h-1.5 overflow-hidden">
+                  <div className="w-full bg-[#1E1E1E] rounded-full h-1.5 overflow-hidden">
                     <div 
-                      className="bg-[#141619] h-full rounded-full"
+                      className="bg-white h-full rounded-full"
                       style={{ width: `${selectedSkill.proficiency}%` }}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5 pt-1">
-                  <span className="text-[#6B7280] uppercase tracking-wider text-[9px] font-bold block">Key Sub-Concepts & Specializations</span>
+                  <span className="text-white/35 uppercase tracking-wider text-[9px] font-bold block">Key Sub-Concepts & Specializations</span>
                   <div className="flex flex-wrap gap-1">
                     {(Array.isArray(selectedSkill.tags) ? selectedSkill.tags : (selectedSkill.tags ? selectedSkill.tags.split(',') : [])).map((t, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded-md bg-[#F7F5F0] border border-[#DDD7CD] text-[#141619] text-[10px]">
+                      <span key={i} className="px-2 py-0.5 rounded-md bg-[#0A0A0A] border border-white/8 text-white text-[10px]">
                         {t.trim()}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#F7F5F0] border border-[#DDD7CD] text-[#4D515A] space-y-1">
-                  <span className="font-bold text-[#141619] text-[10px] block">Production Applicability:</span>
-                  <p className="text-[10px] leading-relaxed font-sans text-[#4D515A]">
+                <div className="p-3 rounded-xl bg-[#0A0A0A] border border-white/8 text-white/45 space-y-1">
+                  <span className="font-bold text-white text-[10px] block">Production Applicability:</span>
+                  <p className="text-[10px] leading-relaxed font-sans text-white/45">
                     Integrated in enterprise microservices, transactional consistency guarantees, database caching optimizations, and responsive client user interfaces.
                   </p>
                 </div>
@@ -683,7 +683,7 @@ const Skills = ({ skills = [] }) => {
               <div className="pt-2 flex justify-end">
                 <button
                   onClick={() => setSelectedSkill(null)}
-                  className="px-4 py-1.5 rounded-xl bg-[#141619] hover:bg-[#282B32] text-[#F7F5F0] text-xs font-mono font-bold shadow-2xs"
+                  className="px-4 py-1.5 rounded-xl bg-white hover:bg-[#1A1A1A]/8 text-white text-xs font-mono font-bold shadow-2xs"
                 >
                   Close View
                 </button>

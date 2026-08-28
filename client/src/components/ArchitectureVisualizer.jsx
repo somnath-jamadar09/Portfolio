@@ -101,24 +101,24 @@ const ArchitectureVisualizer = () => {
   };
 
   return (
-    <section id="architecture" className="py-24 relative overflow-hidden">
+    <section id="architecture" className="py-24 relative overflow-hidden bg-[#0A0A0A]">
       
       {/* Background Decorative Grids */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
-      <div className="absolute top-1/2 -left-48 w-96 h-96 bg-sky-400/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/2 -left-48 w-96 h-96 bg-white/[0.02] rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-mono font-semibold">
-            <Cpu className="w-3.5 h-3.5 text-sky-600" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-mono font-semibold">
+            <Cpu className="w-3.5 h-3.5 text-white/50" />
             <span>Interactive System Architectures</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight">
-            How I Design <span className="bg-gradient-to-r from-slate-900 via-sky-700 to-indigo-800 bg-clip-text text-transparent">Scalable Backend Systems</span>
+          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
+            How I Design <span className="text-white underline decoration-white/20 underline-offset-8 decoration-2">Scalable Backend Systems</span>
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+          <p className="text-white/45 text-sm sm:text-base max-w-2xl mx-auto">
             Deep dive into the architectural flow, concurrency handling, and transactional integrity mechanisms built into my flagship systems.
           </p>
         </div>
@@ -129,11 +129,11 @@ const ArchitectureVisualizer = () => {
             onClick={() => { setActiveTab('concurrency'); setSimStep(0); }}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'concurrency'
-                ? 'bg-slate-900 text-white shadow-solid-dark border border-slate-900'
-                : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-50 border border-slate-200 shadow-xs'
+                ? 'bg-white text-[#0A0A0A] shadow-md border border-white'
+                : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/8 shadow-xs'
             }`}
           >
-            <Lock className={`w-4 h-4 ${activeTab === 'concurrency' ? 'text-sky-300' : 'text-sky-600'}`} />
+            <Lock className={`w-4 h-4 ${activeTab === 'concurrency' ? 'text-[#0A0A0A]' : 'text-white/40'}`} />
             <span>Concurrency Lock (E-Commerce)</span>
           </button>
 
@@ -141,11 +141,11 @@ const ArchitectureVisualizer = () => {
             onClick={() => { setActiveTab('fintech'); setSimStep(0); }}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'fintech'
-                ? 'bg-slate-900 text-white shadow-solid-dark border border-slate-900'
-                : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-50 border border-slate-200 shadow-xs'
+                ? 'bg-white text-[#0A0A0A] shadow-md border border-white'
+                : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/8 shadow-xs'
             }`}
           >
-            <DollarSign className={`w-4 h-4 ${activeTab === 'fintech' ? 'text-emerald-300' : 'text-emerald-600'}`} />
+            <DollarSign className={`w-4 h-4 ${activeTab === 'fintech' ? 'text-emerald-700' : 'text-emerald-400'}`} />
             <span>Double-Entry Ledger (Fintech)</span>
           </button>
 
@@ -153,33 +153,33 @@ const ArchitectureVisualizer = () => {
             onClick={() => { setActiveTab('aimicroservice'); setSimStep(0); }}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'aimicroservice'
-                ? 'bg-slate-900 text-white shadow-solid-dark border border-slate-900'
-                : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-50 border border-slate-200 shadow-xs'
+                ? 'bg-white text-[#0A0A0A] shadow-md border border-white'
+                : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/8 shadow-xs'
             }`}
           >
-            <Sparkles className={`w-4 h-4 ${activeTab === 'aimicroservice' ? 'text-indigo-300' : 'text-indigo-600'}`} />
+            <Sparkles className={`w-4 h-4 ${activeTab === 'aimicroservice' ? 'text-indigo-700' : 'text-indigo-400'}`} />
             <span>AI Microservices Pipeline</span>
           </button>
         </div>
 
         {/* Visualizer Container Card */}
-        <div className="rounded-2xl bg-white/90 border border-slate-200/90 shadow-xl backdrop-blur-xl p-6 sm:p-8">
+        <div className="rounded-2xl bg-[#111111] border border-white/8 shadow-xl backdrop-blur-xl p-6 sm:p-8">
           
           {/* Top Bar of Active Architecture */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/8">
             <div>
               <div className="flex items-center gap-2.5 mb-1">
                 <span className={`px-2.5 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider ${
-                  activeTab === 'concurrency' ? 'bg-sky-50 text-sky-800 border border-sky-200' :
-                  activeTab === 'fintech' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' :
-                  'bg-indigo-50 text-indigo-800 border border-indigo-200'
+                  activeTab === 'concurrency' ? 'bg-white/8 text-white/80 border border-white/10' :
+                  activeTab === 'fintech' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
+                  'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
                 }`}>
                   {currentArch.badge}
                 </span>
-                <span className="text-xs text-slate-500 font-mono font-medium">Architecture Breakdown</span>
+                <span className="text-xs text-white/40 font-mono font-medium">Architecture Breakdown</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">{currentArch.title}</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">{currentArch.subtitle}</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">{currentArch.title}</h3>
+              <p className="text-xs sm:text-sm text-white/45 mt-1 font-medium">{currentArch.subtitle}</p>
             </div>
 
             {/* Run Simulation Trigger */}
@@ -188,18 +188,18 @@ const ArchitectureVisualizer = () => {
               disabled={simulationRunning}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-bold shadow-md transition-all ${
                 simulationRunning
-                  ? 'bg-slate-100 text-slate-500 border border-slate-300 cursor-not-allowed'
-                  : 'bg-slate-900 hover:bg-slate-800 text-white shadow-solid-dark hover:scale-[1.02] active:scale-[0.98]'
+                  ? 'bg-white/10 text-white/30 border border-white/10 cursor-not-allowed'
+                  : 'bg-white hover:bg-white/90 text-[#0A0A0A] hover:scale-[1.02] active:scale-[0.98]'
               }`}
             >
               {simulationRunning ? (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-sky-400" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-white/50" />
                   <span>Simulating Flow ({simStep}/4)...</span>
                 </>
               ) : (
                 <>
-                  <Play className="w-3.5 h-3.5 text-sky-300 fill-sky-300" />
+                  <Play className="w-3.5 h-3.5 text-[#0A0A0A] fill-[#0A0A0A]" />
                   <span>Run Step Simulation</span>
                 </>
               )}
@@ -217,42 +217,42 @@ const ArchitectureVisualizer = () => {
                   key={step.id}
                   className={`p-4 rounded-xl border transition-all duration-300 relative ${
                     isCurrent
-                      ? 'bg-sky-50/80 border-sky-400 shadow-md scale-[1.03] z-10 ring-2 ring-sky-200'
+                      ? 'bg-white/10 border-white/30 shadow-md scale-[1.03] z-10 ring-2 ring-white/15'
                       : isPast
-                      ? 'bg-emerald-50/50 border-emerald-300 text-slate-800 shadow-xs'
-                      : 'bg-slate-50/70 border-slate-200/80 text-slate-600 shadow-xs'
+                      ? 'bg-emerald-500/10 border-emerald-500/30 text-white/80 shadow-xs'
+                      : 'bg-white/[0.03] border-white/8 text-white/50 shadow-xs'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className={`text-xs font-mono font-bold ${
-                      isCurrent ? 'text-sky-800' : isPast ? 'text-emerald-700' : 'text-slate-500'
+                      isCurrent ? 'text-white' : isPast ? 'text-emerald-400' : 'text-white/40'
                     }`}>
                       STEP 0{step.id}
                     </span>
 
                     {isPast ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     ) : isCurrent ? (
-                      <span className="w-2.5 h-2.5 rounded-full bg-sky-500 animate-ping" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
                     ) : (
-                      <Activity className="w-3.5 h-3.5 text-slate-400" />
+                      <Activity className="w-3.5 h-3.5 text-white/25" />
                     )}
                   </div>
 
-                  <h4 className="text-sm font-bold text-slate-900 mb-1.5">{step.title}</h4>
-                  <p className="text-xs leading-relaxed text-slate-600 font-medium">{step.desc}</p>
+                  <h4 className="text-sm font-bold text-white/90 mb-1.5">{step.title}</h4>
+                  <p className="text-xs leading-relaxed text-white/45 font-medium">{step.desc}</p>
                 </div>
               );
             })}
           </div>
 
           {/* Design Patterns & System Metrics Bottom Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-slate-100">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-white/8">
             
             {/* Design Patterns Used */}
             <div className="lg:col-span-7 space-y-3">
-              <div className="text-xs font-mono text-slate-700 uppercase tracking-wider flex items-center gap-1.5 font-bold">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
+              <div className="text-xs font-mono text-white/40 uppercase tracking-wider flex items-center gap-1.5 font-bold">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Implemented Enterprise Design Patterns</span>
               </div>
 
@@ -260,7 +260,7 @@ const ArchitectureVisualizer = () => {
                 {currentArch.patterns.map((pattern, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 border border-slate-200 text-slate-800 shadow-xs"
+                    className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-white/[0.04] border border-white/8 text-white/60 shadow-xs"
                   >
                     ✦ {pattern}
                   </span>
@@ -270,16 +270,16 @@ const ArchitectureVisualizer = () => {
 
             {/* Performance Telemetry Benchmarks */}
             <div className="lg:col-span-5 space-y-3">
-              <div className="text-xs font-mono text-slate-700 uppercase tracking-wider flex items-center gap-1.5 font-bold">
-                <Zap className="w-3.5 h-3.5 text-amber-500" />
+              <div className="text-xs font-mono text-white/40 uppercase tracking-wider flex items-center gap-1.5 font-bold">
+                <Zap className="w-3.5 h-3.5 text-amber-400" />
                 <span>Architecture Benchmark Highlights</span>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 {Object.entries(currentArch.metrics).map(([key, val]) => (
-                  <div key={key} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center shadow-xs">
-                    <div className="text-xs font-bold text-slate-900 font-mono">{val}</div>
-                    <div className="text-[10px] text-slate-500 font-mono capitalize mt-0.5 font-medium">{key.replace(/([A-Z])/g, ' $1')}</div>
+                  <div key={key} className="p-2.5 rounded-xl bg-white/[0.04] border border-white/8 text-center shadow-xs">
+                    <div className="text-xs font-bold text-white font-mono">{val}</div>
+                    <div className="text-[10px] text-white/35 font-mono capitalize mt-0.5 font-medium">{key.replace(/([A-Z])/g, ' $1')}</div>
                   </div>
                 ))}
               </div>

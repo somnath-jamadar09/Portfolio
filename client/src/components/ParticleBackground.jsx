@@ -37,59 +37,40 @@ const ParticleBackground = () => {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    // Particles setup tuned for warm light beige & light black palette
-    const particleCount = Math.min(Math.floor((width * height) / 14000), 75);
+    // Particles setup tuned for deep dark black palette
+    const particleCount = Math.min(Math.floor((width * height) / 15000), 70);
     const particles = [];
-    const colors = ['#141619', '#2E333D', '#5C6370', '#8C857B', '#A8A194'];
+    const colors = ['#ffffff', '#a1a1aa', '#71717a', '#3f3f46', '#10b981'];
 
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        radius: Math.random() * 1.6 + 0.9,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        radius: Math.random() * 1.5 + 0.8,
         color: colors[Math.floor(Math.random() * colors.length)],
-        baseAlpha: Math.random() * 0.25 + 0.08
+        baseAlpha: Math.random() * 0.25 + 0.05
       });
     }
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Render warm subtle radial glows
-      const warmGrad = ctx.createRadialGradient(
-        width * 0.2, height * 0.2, 50,
-        width * 0.2, height * 0.2, width * 0.45
-      );
-      warmGrad.addColorStop(0, 'rgba(215, 205, 188, 0.25)');
-      warmGrad.addColorStop(1, 'rgba(247, 245, 240, 0)');
-      ctx.fillStyle = warmGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      const subtleDarkGrad = ctx.createRadialGradient(
-        width * 0.85, height * 0.65, 50,
-        width * 0.85, height * 0.65, width * 0.5
-      );
-      subtleDarkGrad.addColorStop(0, 'rgba(20, 22, 25, 0.03)');
-      subtleDarkGrad.addColorStop(1, 'rgba(247, 245, 240, 0)');
-      ctx.fillStyle = subtleDarkGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Connect near particles with delicate warm slate/graphite lines
+      // Connect near particles with delicate subtle dark lines
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 105) {
-            const alpha = (1 - dist / 105) * 0.08;
+          if (dist < 110) {
+            const alpha = (1 - dist / 110) * 0.05;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(30, 33, 40, ${alpha})`;
-            ctx.lineWidth = 0.55;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
@@ -138,7 +119,7 @@ const ParticleBackground = () => {
     <canvas
       ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.95 }}
+      style={{ opacity: 0.9 }}
     />
   );
 };

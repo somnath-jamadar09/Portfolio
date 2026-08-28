@@ -95,7 +95,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#141619] relative selection:bg-[#141619] selection:text-[#F7F5F0] font-sans">
+    <div className="min-h-screen bg-[#0A0A0A] text-[#E8E8E8] relative selection:bg-white selection:text-[#0A0A0A] font-sans">
       
       {/* Dynamic Canvas Particles & Constellations */}
       <ParticleBackground />
