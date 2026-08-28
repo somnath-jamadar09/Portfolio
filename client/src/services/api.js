@@ -1,6 +1,10 @@
 import { resumeData } from '../data/resumeData';
 
-const API_BASE = '/api';
+// In production: use VITE_API_URL pointing to Render backend
+// In development: use Vite proxy at /api (no env var needed)
+const API_BASE = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : '/api';
 
 export const api = {
   // Get Profile
