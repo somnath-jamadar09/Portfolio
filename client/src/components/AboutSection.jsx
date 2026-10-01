@@ -30,20 +30,20 @@ const pillars = [
 
 const AboutSection = ({ profile }) => {
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
+    <section id="about" className="py-16 sm:py-24 relative overflow-hidden">
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
-        <div className="text-center space-y-3 mb-14">
+        <div className="text-center space-y-3 mb-10 sm:mb-14">
           <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium border"
             style={{ background: 'rgba(59,130,246,0.08)', borderColor: 'rgba(59,130,246,0.2)', color: '#60A5FA' }}>
             About Me
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
             Engineering Mindset & Core Skills
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="text-slate-400 text-xs sm:text-sm lg:text-base max-w-xl mx-auto">
             Building resilient backend systems, distributed architectures, and clean full-stack web apps.
           </p>
         </div>
@@ -51,11 +51,11 @@ const AboutSection = ({ profile }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
           {/* Bio card */}
-          <div className="lg:col-span-1 rounded-2xl p-6 border space-y-5"
+          <div className="lg:col-span-1 rounded-2xl p-5 sm:p-6 border space-y-4 sm:space-y-5"
             style={{ background: 'rgba(8,15,30,0.8)', borderColor: 'rgba(59,130,246,0.1)' }}>
 
             <div className="flex items-center gap-3 pb-4 border-b border-white/6">
-              <div className="p-2.5 rounded-xl border" style={{ background: 'rgba(59,130,246,0.1)', borderColor: 'rgba(59,130,246,0.2)' }}>
+              <div className="p-2.5 rounded-xl border shrink-0" style={{ background: 'rgba(59,130,246,0.1)', borderColor: 'rgba(59,130,246,0.2)' }}>
                 <GraduationCap className="w-5 h-5 text-blue-400" />
               </div>
               <div>
@@ -64,13 +64,13 @@ const AboutSection = ({ profile }) => {
               </div>
             </div>
 
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
               Final-year student at <strong className="text-slate-200">Savitribai Phule Pune University</strong> with
               CGPA <strong className="text-blue-400">{profile?.cgpa || '8.00+'}</strong>/10.
               My focus is engineering robust backend architectures, distributed transaction safety, and full-stack web applications.
             </p>
 
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
               Finalist in <strong className="text-slate-200">3 national hackathons</strong> — MIT ADT Fintech (Top 7),
               VIT APEX (Top 50 of 2,300+ teams), and YOLO. Delivered real-world software across web development & ML internships.
             </p>
@@ -90,13 +90,13 @@ const AboutSection = ({ profile }) => {
             {pillars.map((p, i) => (
               <div
                 key={i}
-                className="rounded-2xl p-5 border transition-all duration-300 hover:-translate-y-1 group"
+                className="rounded-2xl p-4 sm:p-5 border transition-all duration-300 hover:-translate-y-1 group"
                 style={{ background: 'rgba(8,15,30,0.8)', borderColor: 'rgba(255,255,255,0.06)' }}
                 onMouseEnter={e => e.currentTarget.style.borderColor = `${p.color}25`}
                 onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'}
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 rounded-lg" style={{ background: `${p.color}15`, color: p.color }}>
+                <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
+                  <div className="p-2 rounded-lg shrink-0" style={{ background: `${p.color}15`, color: p.color }}>
                     {p.icon}
                   </div>
                   <h4 className="text-sm font-semibold text-white">{p.title}</h4>

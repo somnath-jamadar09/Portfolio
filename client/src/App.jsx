@@ -61,10 +61,10 @@ function App() {
     <div className="min-h-screen text-slate-200 relative font-sans" style={{ backgroundColor: '#050D1A' }}>
       
       {/* Ambient background glows */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-0 left-1/4 w-[700px] h-[700px] bg-blue-600/[0.04] rounded-full blur-[160px] animate-pulse-slow" />
-        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-violet-600/[0.03] rounded-full blur-[140px] animate-pulse-slow" style={{ animationDelay: '3s' }} />
-        <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-blue-500/[0.02] rounded-full blur-[120px]" />
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-[350px] sm:w-[700px] h-[350px] sm:h-[700px] bg-blue-600/[0.04] rounded-full blur-[100px] sm:blur-[160px] animate-pulse-slow" />
+        <div className="absolute bottom-1/4 right-1/4 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-violet-600/[0.03] rounded-full blur-[90px] sm:blur-[140px] animate-pulse-slow" style={{ animationDelay: '3s' }} />
+        <div className="absolute top-1/2 left-0 w-[250px] sm:w-[400px] h-[250px] sm:h-[400px] bg-blue-500/[0.02] rounded-full blur-[80px] sm:blur-[120px]" />
         <div className="bg-grid-pattern absolute inset-0 opacity-100" />
       </div>
 

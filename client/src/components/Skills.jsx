@@ -56,35 +56,35 @@ const Skills = () => {
     : TECH_LOGOS.filter(t => t.category === activeCategory);
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
+    <section id="skills" className="py-16 sm:py-24 relative overflow-hidden">
 
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 relative z-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
-        <div className="text-center space-y-3 mb-12">
+        <div className="text-center space-y-3 mb-8 sm:mb-12">
           <span
             className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium border"
             style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.2)', color: '#A78BFA' }}
           >
             Technical Stack
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
             Skills & Technologies
           </h2>
-          <p className="text-slate-400 text-sm max-w-lg mx-auto">
+          <p className="text-slate-400 text-xs sm:text-sm lg:text-base max-w-lg mx-auto">
             Technologies I use to build production-grade systems.
           </p>
         </div>
 
         {/* Category filter */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-8">
           {CATEGORIES.map(cat => {
             const isActive = activeCategory === cat;
             return (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className="px-3 py-1 rounded-full text-xs font-medium transition-all"
+                className="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all"
                 style={
                   isActive
                     ? { background: 'rgba(139,92,246,0.18)', border: '1px solid rgba(139,92,246,0.4)', color: '#C4B5FD' }
@@ -98,16 +98,16 @@ const Skills = () => {
         </div>
 
         {/* Logo pills — compact, fits ~2 rows */}
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
           {filtered.map((tech, i) => (
             <motion.div
               key={tech.name}
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.18, delay: i * 0.015 }}
-              whileHover={{ y: -3, scale: 1.06 }}
+              whileHover={{ y: -3, scale: 1.04 }}
               title={tech.name}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg cursor-default group transition-all"
+              className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg cursor-default group transition-all"
               style={{
                 background: 'rgba(255,255,255,0.04)',
                 border: '1px solid rgba(255,255,255,0.07)',
@@ -121,8 +121,8 @@ const Skills = () => {
                 e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)';
               }}
             >
-              <i className={`${tech.icon} text-xl leading-none`} />
-              <span className="text-[11px] font-medium text-slate-400 group-hover:text-slate-200 transition-colors whitespace-nowrap">
+              <i className={`${tech.icon} text-lg sm:text-xl leading-none`} />
+              <span className="text-[10px] sm:text-[11px] font-medium text-slate-400 group-hover:text-slate-200 transition-colors whitespace-nowrap">
                 {tech.name}
               </span>
             </motion.div>

@@ -51,8 +51,8 @@ const MessagesViewerModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-4xl h-[620px] bg-[#111111] border border-white/8 rounded-2xl shadow-2xl flex flex-col overflow-hidden font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+      <div className="relative w-full max-w-4xl h-[88vh] max-h-[620px] bg-[#111111] border border-white/8 rounded-2xl shadow-2xl flex flex-col overflow-hidden font-sans">
         
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#141414] border-b border-white/8">

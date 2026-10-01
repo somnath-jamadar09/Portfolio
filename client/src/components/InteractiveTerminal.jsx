@@ -257,8 +257,8 @@ Somnath is ready to build resilient backend microservices, high-throughput distr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-4xl h-[560px] bg-[#141619] border border-[#2D313A] rounded-2xl shadow-2xl flex flex-col overflow-hidden font-mono text-xs sm:text-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
+      <div className="relative w-full max-w-4xl h-[88vh] max-h-[560px] bg-[#141619] border border-[#2D313A] rounded-2xl shadow-2xl flex flex-col overflow-hidden font-mono text-xs sm:text-sm">
         
         {/* Terminal Header */}
         <div className="flex items-center justify-between px-4 py-3 bg-[#1C1F24] border-b border-[#2D313A] select-none">
