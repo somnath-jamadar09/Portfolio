@@ -1,20 +1,9 @@
 import React, { useState } from 'react';
-import { 
-  Mail, 
-  Send, 
-  CheckCircle2, 
-  AlertCircle, 
-  Database 
-} from 'lucide-react';
+import { Mail, Send, CheckCircle2, AlertCircle, Github, Linkedin, Phone, MapPin } from 'lucide-react';
 import { api } from '../services/api';
 
-const ContactSection = ({ onMessageSent, onOpenMessages }) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+const ContactSection = ({ onMessageSent }) => {
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -24,176 +13,196 @@ const ContactSection = ({ onMessageSent, onOpenMessages }) => {
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
-
     try {
       const response = await api.sendContact(formData);
-      setSuccessMsg(response.message || 'Message successfully sent and saved to SQLite Database!');
+      setSuccessMsg(response.message || 'Message sent successfully!');
       setFormData({ name: '', email: '', subject: '', message: '' });
       if (onMessageSent) onMessageSent();
     } catch (err) {
-      setErrorMsg(err.message || 'Failed to submit message. Please try again.');
+      setErrorMsg(err.message || 'Failed to send message. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-[#0A0A0A]">
-      
-      {/* Background Glow */}
-      <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
+  const inputClass = "w-full px-4 py-3 rounded-xl text-sm text-slate-200 placeholder-slate-600 outline-none transition-all border";
+  const inputStyle = { background: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.08)' };
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-xs font-mono font-semibold shadow-xs">
-            <Mail className="w-3.5 h-3.5 text-white/40" />
-            <span>Direct Communication</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-            Get in <span className="text-white underline decoration-white/20 underline-offset-8 decoration-2">Touch</span>
+  return (
+    <section id="contact" className="py-24 relative overflow-hidden">
+
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+
+        {/* Header */}
+        <div className="text-center space-y-3 mb-14">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium border"
+            style={{ background: 'rgba(59,130,246,0.08)', borderColor: 'rgba(59,130,246,0.2)', color: '#60A5FA' }}>
+            Contact
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Get in Touch
           </h2>
-          <p className="text-white/45 text-sm sm:text-base max-w-2xl mx-auto">
-            Open for Backend Software Engineer, Distributed Systems, and Full-Stack development roles. Drop a message or send an inquiry!
+          <p className="text-slate-400 text-sm sm:text-base max-w-lg mx-auto">
+            Open to Backend SDE, Distributed Systems, and Full-Stack roles. Let's connect!
           </p>
         </div>
 
-        {/* Centered Contact Form Container */}
-        <div className="max-w-3xl mx-auto space-y-6">
-          <div className="rounded-2xl bg-[#111111] border border-white/8 p-6 sm:p-8 backdrop-blur-xl shadow-lg space-y-6">
-            
-            <div className="flex items-center justify-between border-b border-white/6 pb-4">
-              <div>
-                <h3 className="text-xl font-bold text-white">Send a Direct Message</h3>
-                <p className="text-xs text-white/35 font-mono mt-0.5">Persisted immediately into portfolio database</p>
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+          {/* Info column */}
+          <div className="lg:col-span-2 space-y-4">
+            {[
+              { icon: <Mail className="w-4 h-4" />, label: 'Email', value: 'jamadarsomnath0930@gmail.com', href: 'mailto:jamadarsomnath0930@gmail.com', color: '#3B82F6' },
+              { icon: <Phone className="w-4 h-4" />, label: 'Phone', value: '+91 9545737051', href: 'tel:+919545737051', color: '#34D399' },
+              { icon: <MapPin className="w-4 h-4" />, label: 'Location', value: 'Pune, Maharashtra · Immediate Joiner', href: null, color: '#F59E0B' },
+            ].map((item, i) => (
+              <div key={i} className="rounded-xl p-4 border flex items-center gap-4 transition-all"
+                style={{ background: 'rgba(8,15,30,0.8)', borderColor: 'rgba(255,255,255,0.06)' }}>
+                <div className="p-2.5 rounded-xl shrink-0" style={{ background: `${item.color}15`, color: item.color }}>
+                  {item.icon}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-mono text-slate-500 mb-0.5">{item.label}</p>
+                  {item.href ? (
+                    <a href={item.href} className="text-sm text-slate-200 hover:text-white transition-colors truncate block font-medium">
+                      {item.value}
+                    </a>
+                  ) : (
+                    <span className="text-sm text-slate-300 font-medium">{item.value}</span>
+                  )}
+                </div>
               </div>
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                SQLite Connected
-              </span>
+            ))}
+
+            {/* Social links */}
+            <div className="rounded-xl p-4 border space-y-3"
+              style={{ background: 'rgba(8,15,30,0.8)', borderColor: 'rgba(255,255,255,0.06)' }}>
+              <p className="text-[10px] font-mono text-slate-500">Profiles</p>
+              <div className="flex gap-3">
+                <a href="https://github.com/somnath-jamadar09" target="_blank" rel="noreferrer"
+                  className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all border hover:border-white/20 bg-white/3 hover:bg-white/6"
+                  style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+                  <Github className="w-4 h-4" /> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/somnath-jamadar" target="_blank" rel="noreferrer"
+                  className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all border hover:border-blue-500/30"
+                  style={{ borderColor: 'rgba(255,255,255,0.08)', background: 'rgba(59,130,246,0.05)' }}>
+                  <Linkedin className="w-4 h-4 text-blue-400" /> LinkedIn
+                </a>
+              </div>
             </div>
-
-            {/* Feedback Alerts */}
-            {successMsg && (
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm flex items-start gap-2.5">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                <div>
-                  <div className="font-bold text-emerald-300">Message Delivered!</div>
-                  <div className="text-xs text-emerald-400/80 mt-0.5">{successMsg}</div>
-                </div>
-              </div>
-            )}
-
-            {errorMsg && (
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs sm:text-sm flex items-start gap-2.5">
-                <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
-                <div>
-                  <div className="font-bold text-red-300">Submission Error</div>
-                  <div className="text-xs text-red-400/80 mt-0.5">{errorMsg}</div>
-                </div>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
-                {/* Name input */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono font-medium text-white/50">Your Name *</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. John Doe / Tech Recruiter"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/8 focus:bg-white/[0.07] focus:border-white/22 focus:ring-1 focus:ring-white/15 text-white placeholder-white/20 text-xs sm:text-sm transition-all outline-none"
-                  />
-                </div>
-
-                {/* Email input */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono font-medium text-white/50">Your Email *</label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="name@company.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/8 focus:bg-white/[0.07] focus:border-white/22 focus:ring-1 focus:ring-white/15 text-white placeholder-white/20 text-xs sm:text-sm transition-all outline-none"
-                  />
-                </div>
-
-              </div>
-
-              {/* Subject input */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-mono font-medium text-white/50">Subject / Role Opportunity</label>
-                <input
-                  type="text"
-                  value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  placeholder="e.g. Software Engineer / Spring Boot Backend Role"
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/8 focus:bg-white/[0.07] focus:border-white/22 focus:ring-1 focus:ring-white/15 text-white placeholder-white/20 text-xs sm:text-sm transition-all outline-none"
-                />
-              </div>
-
-              {/* Message input */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-mono font-medium text-white/50">Message *</label>
-                <textarea
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Describe your project, team requirements, or interview request..."
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/8 focus:bg-white/[0.07] focus:border-white/22 focus:ring-1 focus:ring-white/15 text-white placeholder-white/20 text-xs sm:text-sm transition-all resize-none outline-none"
-                />
-              </div>
-
-              {/* Submit button */}
-              <button
-                type="submit"
-                disabled={loading}
-                className={`w-full py-3.5 rounded-xl font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
-                  loading 
-                    ? 'bg-white/10 text-white/30 cursor-not-allowed'
-                    : 'bg-white hover:bg-white/90 text-[#0A0A0A] shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:scale-[1.01] active:scale-[0.99]'
-                }`}
-              >
-                {loading ? (
-                  <span>Submitting to Database...</span>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    <span>Send Message to Somnath</span>
-                  </>
-                )}
-              </button>
-
-            </form>
-
           </div>
 
-          {/* Live Database Messages Trigger Box */}
-          <div 
-            onClick={onOpenMessages}
-            className="p-4 rounded-2xl bg-[#111111] border border-white/8 hover:border-white/18 cursor-pointer shadow-md hover:shadow-xl transition-all flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-white/5 text-white/55 border border-white/8">
-                <Database className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-xs sm:text-sm font-bold text-white/80">Database Message Hub</h4>
-                <p className="text-[11px] text-white/35 font-mono">View messages stored in SQLite backend</p>
-              </div>
-            </div>
+          {/* Form column */}
+          <div className="lg:col-span-3">
+            <div className="rounded-2xl p-6 sm:p-8 border space-y-5"
+              style={{ background: 'rgba(8,15,30,0.85)', borderColor: 'rgba(59,130,246,0.1)' }}>
 
-            <span className="text-xs font-mono text-white/40 font-bold group-hover:translate-x-1 group-hover:text-white/70 transition-all">Open &rarr;</span>
+              <div className="pb-4 border-b border-white/6">
+                <h3 className="text-lg font-bold text-white">Send a Message</h3>
+                <p className="text-xs text-slate-500 font-mono mt-0.5">Responses within 24 hours</p>
+              </div>
+
+              {successMsg && (
+                <div className="p-4 rounded-xl border flex items-start gap-3"
+                  style={{ background: 'rgba(16,185,129,0.08)', borderColor: 'rgba(16,185,129,0.2)' }}>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-semibold text-emerald-400">Message Sent!</p>
+                    <p className="text-xs text-emerald-400/70 mt-0.5">{successMsg}</p>
+                  </div>
+                </div>
+              )}
+
+              {errorMsg && (
+                <div className="p-4 rounded-xl border flex items-start gap-3"
+                  style={{ background: 'rgba(239,68,68,0.08)', borderColor: 'rgba(239,68,68,0.2)' }}>
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-semibold text-red-400">Error</p>
+                    <p className="text-xs text-red-400/70 mt-0.5">{errorMsg}</p>
+                  </div>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-slate-400">Name *</label>
+                    <input
+                      type="text" required
+                      value={formData.name}
+                      onChange={e => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="John Doe"
+                      className={inputClass}
+                      style={inputStyle}
+                      onFocus={e => e.target.style.borderColor = 'rgba(59,130,246,0.4)'}
+                      onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-slate-400">Email *</label>
+                    <input
+                      type="email" required
+                      value={formData.email}
+                      onChange={e => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="name@company.com"
+                      className={inputClass}
+                      style={inputStyle}
+                      onFocus={e => e.target.style.borderColor = 'rgba(59,130,246,0.4)'}
+                      onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-slate-400">Subject</label>
+                  <input
+                    type="text"
+                    value={formData.subject}
+                    onChange={e => setFormData({ ...formData, subject: e.target.value })}
+                    placeholder="e.g. Backend SDE Role / Project Collaboration"
+                    className={inputClass}
+                    style={inputStyle}
+                    onFocus={e => e.target.style.borderColor = 'rgba(59,130,246,0.4)'}
+                    onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-slate-400">Message *</label>
+                  <textarea
+                    required rows={4}
+                    value={formData.message}
+                    onChange={e => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Your message or inquiry..."
+                    className={inputClass + ' resize-none'}
+                    style={inputStyle}
+                    onFocus={e => e.target.style.borderColor = 'rgba(59,130,246,0.4)'}
+                    onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-3.5 rounded-xl font-semibold text-sm text-white flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.01] active:scale-[0.99]"
+                  style={{ background: loading ? 'rgba(255,255,255,0.1)' : 'linear-gradient(135deg, #3B82F6, #6D28D9)', boxShadow: loading ? 'none' : '0 8px 24px rgba(59,130,246,0.2)' }}
+                >
+                  {loading ? (
+                    <span>Sending...</span>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      Send Message
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
           </div>
 
         </div>
-
       </div>
     </section>
   );

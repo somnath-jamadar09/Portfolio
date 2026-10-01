@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ParticleBackground from './components/ParticleBackground';
 import AboutSection from './components/AboutSection';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import ExperienceTimeline from './components/ExperienceTimeline';
 import HackathonsCertificates from './components/HackathonsCertificates';
 import ContactSection from './components/ContactSection';
-import InteractiveTerminal from './components/InteractiveTerminal';
-import MessagesViewerModal from './components/MessagesViewerModal';
 import Footer from './components/Footer';
 import { api } from './services/api';
 import { resumeData } from './data/resumeData';
@@ -23,27 +20,12 @@ function App() {
   const [achievements, setAchievements] = useState(resumeData.achievements);
   const [certifications, setCertifications] = useState(resumeData.certifications);
   const [stats, setStats] = useState(resumeData.stats);
-  const [messageCount, setMessageCount] = useState(1);
 
-  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-  const [isMessagesOpen, setIsMessagesOpen] = useState(false);
-
-  // Fetch initial data from backend API
   const loadData = async () => {
     try {
-      // Log visit
       api.logVisit('home');
-
-      // Fetch all endpoints concurrently
       const [
-        pData,
-        sData,
-        projData,
-        expData,
-        eduData,
-        achData,
-        msgData,
-        statsData
+        pData, sData, projData, expData, eduData, achData, statsData
       ] = await Promise.allSettled([
         api.getProfile(),
         api.getSkills(),
@@ -51,7 +33,6 @@ function App() {
         api.getExperience(),
         api.getEducation(),
         api.getAchievements(),
-        api.getMessages(),
         api.getStats()
       ]);
 
@@ -64,53 +45,35 @@ function App() {
         setAchievements(achData.value.achievements || resumeData.achievements);
         setCertifications(achData.value.certifications || resumeData.certifications);
       }
-      if (msgData.status === 'fulfilled' && msgData.value) {
-        setMessageCount(msgData.value.length);
-      }
       if (statsData.status === 'fulfilled' && statsData.value) {
         setStats(prev => ({ ...prev, ...statsData.value }));
       }
     } catch (err) {
-      console.warn('Error syncing backend database data:', err);
+      console.warn('Error syncing backend data:', err);
     }
   };
 
   useEffect(() => {
     loadData();
-
-    // Global shortcut for terminal: ~ or ` or Ctrl+K
-    const handleKeyDown = (e) => {
-      if (e.key === '`' || e.key === '~' || (e.ctrlKey && e.key === 'k')) {
-        e.preventDefault();
-        setIsTerminalOpen(prev => !prev);
-      }
-      if (e.key === 'Escape') {
-        setIsTerminalOpen(false);
-        setIsMessagesOpen(false);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#E8E8E8] relative selection:bg-white selection:text-[#0A0A0A] font-sans">
+    <div className="min-h-screen text-slate-200 relative font-sans" style={{ backgroundColor: '#050D1A' }}>
       
-      {/* Dynamic Canvas Particles & Constellations */}
-      <ParticleBackground />
+      {/* Ambient background glows */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute top-0 left-1/4 w-[700px] h-[700px] bg-blue-600/[0.04] rounded-full blur-[160px] animate-pulse-slow" />
+        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-violet-600/[0.03] rounded-full blur-[140px] animate-pulse-slow" style={{ animationDelay: '3s' }} />
+        <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-blue-500/[0.02] rounded-full blur-[120px]" />
+        <div className="bg-grid-pattern absolute inset-0 opacity-100" />
+      </div>
 
-      {/* Navigation Header */}
-      <Navbar
-        onOpenTerminal={() => setIsTerminalOpen(true)}
-        onOpenMessages={() => setIsMessagesOpen(true)}
-        messageCount={messageCount}
-      />
+      {/* Navigation */}
+      <Navbar />
 
-      {/* Main Content Sections */}
+      {/* Main Content */}
       <main className="relative z-10">
         <Hero
-          onOpenTerminal={() => setIsTerminalOpen(true)}
           profile={profile}
           stats={stats}
         />
@@ -120,13 +83,9 @@ function App() {
           stats={stats}
         />
 
-        <Projects
-          projects={projects}
-        />
+        <Projects projects={projects} />
 
-        <Skills
-          skills={skills}
-        />
+        <Skills skills={skills} />
 
         <ExperienceTimeline
           experiences={experiences}
@@ -139,32 +98,11 @@ function App() {
         />
 
         <ContactSection
-          onMessageSent={() => {
-            setMessageCount(prev => prev + 1);
-            loadData();
-          }}
-          onOpenMessages={() => setIsMessagesOpen(true)}
+          onMessageSent={loadData}
         />
       </main>
 
-      {/* Footer */}
       <Footer stats={stats} />
-
-      {/* Interactive Terminal Modal */}
-      <InteractiveTerminal
-        isOpen={isTerminalOpen}
-        onClose={() => setIsTerminalOpen(false)}
-      />
-
-      {/* SQLite Database Messages Drawer / Modal */}
-      <MessagesViewerModal
-        isOpen={isMessagesOpen}
-        onClose={() => {
-          setIsMessagesOpen(false);
-          loadData();
-        }}
-      />
-
     </div>
   );
 }

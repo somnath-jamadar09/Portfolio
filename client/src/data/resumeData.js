@@ -44,82 +44,62 @@ export const resumeData = {
   projects: [
     {
       id: 1,
-      title: 'Multi-Vendor Marketplace Backend',
-      category: 'E-Commerce & Distributed Systems',
-      tagline: 'Enterprise multi-vendor e-commerce engine with concurrency-locked inventory & state-machine checkout',
-      tech_stack: 'Spring Boot, Spring Security (JWT), Hibernate/JPA, MySQL, Redis, Razorpay',
-      techList: ['Spring Boot', 'Spring Security', 'JWT', 'Hibernate/JPA', 'MySQL', 'Redis', 'Razorpay'],
-      description: 'Engineered a highly resilient, high-concurrency role-based (Admin, Vendor, Customer) e-commerce marketplace backend. Solved inventory race conditions during flash sales using Redis distributed locks and transactional isolation.',
-      architecture: 'Decoupled layered architecture with JWT-based Spring Security filter chain, Redis distributed locking for cart checkout synchronization, automated Razorpay webhook confirmation handler, and an order lifecycle state machine (Placed -> Confirmed -> Dispatched -> Delivered/Cancelled).',
+      title: 'OSINT Multimodal Verification Engine',
+      category: 'AI & Cybersecurity',
+      tagline: 'Multimodal OSINT platform for verifying rumours and claims across text and media — Top 50 of 2300 teams at VIT APEX 2.0',
+      tech_stack: 'Python, FastAPI, Multimodal AI, OSINT',
+      techList: ['Python', 'FastAPI', 'Multimodal AI', 'OSINT', 'Computer Vision', 'NLP'],
+      description: 'Built an open-source intelligence (OSINT) platform that verifies rumours and claims across text and media using multimodal AI. Developed for VIT APEX 2.0 hackathon, where the team ranked in the top 50 out of 2,300+ participating teams.',
+      architecture: 'FastAPI backend orchestrating multimodal AI pipelines for cross-modal claim verification. Integrates text NLP with image/video analysis to score credibility using open-source intelligence signals.',
       highlights: [
-        'Role-based access control (Admin/Vendor/Customer) via Spring Security + JWT',
-        'Inventory-locked atomic checkout preventing overselling under heavy concurrent spikes',
-        'Finite Order State Machine guaranteeing predictable status transitions and refunds',
-        'Razorpay payment gateway integration with cryptographic signature verification',
-        'Redis-cached cart session store reducing database reads by 80%'
+        'Top 50 out of 2,300+ teams at VIT APEX 2.0 national hackathon',
+        'Multimodal AI pipeline verifying claims across text, images, and media simultaneously',
+        'OSINT signal aggregation from public sources to enrich fact-checking context',
+        'FastAPI async backend enabling high-throughput concurrent verification requests',
+        'Real-time credibility scoring with explainable AI evidence chains'
       ],
-      github_url: 'https://github.com/somnath-jamadar09',
-      live_url: 'https://github.com/somnath-jamadar09',
+      github_url: 'https://github.com/somnath-jamadar09/Hackathon',
+      live_url: 'https://github.com/somnath-jamadar09/Hackathon',
       featured: 1
     },
     {
       id: 2,
-      title: 'Hospital Appointment & Patient Record System',
-      category: 'Healthcare & Systems Engineering',
-      tagline: 'Healthcare management platform with slot-conflict-free scheduling & EHR access control',
-      tech_stack: 'Spring Boot, Spring Security, Hibernate/JPA, MySQL, Quartz Scheduler',
-      techList: ['Spring Boot', 'Spring Security', 'Hibernate', 'MySQL', 'Quartz', 'REST API'],
-      description: 'Developed an enterprise healthcare administration platform managing doctor availability, patient electronic health records (EHR), and automated appointment lifecycle reminders.',
-      architecture: 'Spring Boot microservices architecture with Quartz cron scheduling, field-level access control via Spring AOP interceptors, and relational locking preventing duplicate slot reservations.',
+      title: 'MarketHub — Smart Multi-Vendor E-Commerce Platform',
+      category: 'E-Commerce & Full-Stack',
+      tagline: 'Smart multi-vendor marketplace with role-based access, JWT auth, and Razorpay payment integration',
+      tech_stack: 'JWT, bcrypt, MySQL, Razorpay',
+      techList: ['JWT', 'bcrypt', 'MySQL', 'Razorpay', 'Role-Based Access Control', 'REST API'],
+      description: 'A multi-vendor marketplace platform featuring role-based access control for Admin, Vendor, and Customer roles. Secured with JWT authentication and bcrypt password hashing, with Razorpay integrated for seamless payment processing.',
+      architecture: 'Layered backend architecture with a JWT-based auth guard, bcrypt-hashed credential storage, role-scoped route protection for Admin/Vendor/Customer, and a Razorpay webhook handler for payment confirmation and order state updates.',
       highlights: [
-        'Role-based backend (Doctor/Patient/Admin) with strict field-level access control on medical history',
-        'Slot-conflict-free appointment booking algorithm with time-window collision checks',
-        'Automated scheduled SMS/Email reminder service orchestrated via Spring @Scheduled & Quartz',
-        'Comprehensive audit trails logging sensitive patient record reads and modifications',
-        'Clean RESTful architecture with pagination, sorting, and standardized DTO validation'
+        'Role-based access control (Admin/Vendor/Customer) with scoped route permissions',
+        'Secure JWT authentication with bcrypt password hashing for credential safety',
+        'Razorpay payment gateway integration with webhook-driven order confirmation',
+        'Vendor product management with inventory tracking and order lifecycle handling',
+        'Admin dashboard for platform-wide oversight, user management, and sales reporting'
       ],
-      github_url: 'https://github.com/somnath-jamadar09',
-      live_url: 'https://github.com/somnath-jamadar09',
+      github_url: 'https://github.com/somnath-jamadar09/IITB-Hackathon',
+      live_url: 'https://github.com/somnath-jamadar09/IITB-Hackathon',
       featured: 1
     },
     {
       id: 3,
-      title: 'Digital Wallet & Fund Transfer System',
-      category: 'Fintech & Transactional Systems',
-      tagline: 'High-security ACID-compliant financial ledger & peer-to-peer wallet system',
-      tech_stack: 'Spring Boot, Spring Security, Hibernate/JPA, MySQL, REST API',
-      techList: ['Spring Boot', 'Spring Security', 'Optimistic Locking', 'Hibernate', 'MySQL', 'JWT + 2FA'],
-      description: 'Built a fintech digital wallet infrastructure handling peer-to-peer fund transfers, multi-tier fraud prevention checks, and immutable double-entry ledger accounting.',
-      architecture: 'Financial double-entry bookkeeping ledger architecture utilizing Spring @Transactional with optimistic locking (@Version) to prevent double-spending anomalies and race conditions under peak traffic.',
+      title: 'Self-Hosted Air-Gapped Hackathon Platform',
+      category: 'DevOps & Platform Engineering',
+      tagline: 'Fully offline hackathon management platform with Docker Compose deployment and AI-powered judging normalization',
+      tech_stack: 'MERN, FastAPI, Docker Compose',
+      techList: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'FastAPI', 'Python', 'Docker Compose'],
+      description: 'A self-hosted hackathon management platform designed to run completely offline (air-gapped). Features a Python/FastAPI microservice for intelligent judging score normalization and a full MERN stack frontend and backend, all orchestrated with Docker Compose for zero-dependency deployment.',
+      architecture: 'MERN stack for core platform functionality (team registration, submissions, leaderboards) paired with a Python/FastAPI sidecar service for judging normalization. Docker Compose enables single-command, fully air-gapped deployment with no external network dependency.',
       highlights: [
-        'ACID-compliant fund transfers using @Transactional with optimistic locking against double-spending',
-        'Immutable double-entry ledger history ensuring zero balance discrepancies',
-        'Multi-factor authentication (JWT + Time-based OTP verification)',
-        'Real-time fraud rule engine enforcing daily transaction limits & suspicious velocity alerts',
-        'Full audit log and instant ledger reconciliation reports'
+        'Fully air-gapped operation — runs 100% offline with no internet dependency',
+        'Python/FastAPI judging normalization service for fair, bias-corrected score aggregation',
+        'Docker Compose orchestration enabling one-command deployment on any machine',
+        'MERN stack platform with team registration, project submissions, and live leaderboard',
+        'Designed for real hackathon environments where network reliability cannot be guaranteed'
       ],
-      github_url: 'https://github.com/somnath-jamadar09',
-      live_url: 'https://github.com/somnath-jamadar09',
-      featured: 1
-    },
-    {
-      id: 4,
-      title: 'AI-Powered Resume & Job Matching Platform',
-      category: 'AI-Integrated & Microservices',
-      tagline: 'Intelligent resume parsing and real-time semantic job-fit scoring engine',
-      tech_stack: 'Spring Boot, Microservices, Gemini/OpenAI API, Redis, MySQL',
-      techList: ['Spring Boot', 'Microservices', 'Gemini API', 'OpenAI', 'Redis Cache', 'MySQL'],
-      description: 'Architected an AI-powered talent matching engine that parses resumes, extracts structured competencies, and calculates real-time semantic job-fit scores for candidate pipelines.',
-      architecture: 'Spring Boot orchestrator coordinating with a Python/Node AI microservice via REST/gRPC. Features non-blocking @Async processing, semantic embeddings, and Redis response caching.',
-      highlights: [
-        'Spring Boot core service orchestrating AI microservices (Gemini & OpenAI API)',
-        'Async non-blocking background queue (@Async) for heavy PDF parsing and vector scoring',
-        'Redis-cached AI inferences slashing repeated API queries and cutting latency by 75%',
-        'Weighted skill-gap analysis matrix highlighting exact missing keywords for applicants',
-        'Dynamic recruiter dashboard for batch resume evaluations and ranking'
-      ],
-      github_url: 'https://github.com/somnath-jamadar09',
-      live_url: 'https://github.com/somnath-jamadar09',
+      github_url: 'https://github.com/somnath-jamadar09/DogFood-Hackathon-Main',
+      live_url: 'https://github.com/somnath-jamadar09/DogFood-Hackathon-Main',
       featured: 1
     }
   ],
@@ -214,6 +194,15 @@ export const resumeData = {
       description: 'Shortlisted as finalist for designing high-performance automation and software engineering solutions under hackathon pressure.',
       domain: 'Software Engineering & Automation',
       link: 'https://drive.google.com/file/d/14Iczi7_1kIqdbOYEmKMoybhSdEtouPUZ/view?usp=drive_link'
+    },
+    {
+      id: 4,
+      title: 'Rank 1 in Round 3 – Devfusion 4.O, IIT Bombay',
+      rank_badge: 'Rank 1 · Top 7 Finalist',
+      event_name: 'Devfusion 4.O – The Developers Hackathon, IIT Bombay',
+      description: 'Achieved Rank 1 in the 3rd round and secured a place among the Top 7 Finalists at Devfusion 4.O, the premier developers hackathon hosted by IIT Bombay.',
+      domain: 'Software Engineering',
+      link: 'https://drive.google.com/drive/u/0/folders/1-X_pD8gdhtPxHqX0M667E1JoGhh36-3W'
     }
   ],
   certifications: [

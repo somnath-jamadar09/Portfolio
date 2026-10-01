@@ -1,125 +1,110 @@
 import React from 'react';
-import { 
-  Code2, 
-  Server, 
-  GraduationCap, 
-  Layers, 
-  Cpu, 
-  Zap 
-} from 'lucide-react';
+import { Server, Zap, Layout, Cpu, GraduationCap } from 'lucide-react';
 
-const AboutSection = ({ profile, stats }) => {
+const pillars = [
+  {
+    icon: <Server className="w-4 h-4" />,
+    title: 'Java & Spring Boot',
+    desc: 'Spring MVC, Security (JWT), Data JPA, Hibernate ORM, RESTful APIs.',
+    color: '#3B82F6',
+  },
+  {
+    icon: <Zap className="w-4 h-4" />,
+    title: 'Concurrency & Distributed Safety',
+    desc: 'Redis distributed locks (SETNX), Optimistic Locking (@Version), ACID flows.',
+    color: '#F59E0B',
+  },
+  {
+    icon: <Layout className="w-4 h-4" />,
+    title: 'Full-Stack & Modern UI',
+    desc: 'React.js, Next.js, JavaScript ES6+, TailwindCSS, REST client integration.',
+    color: '#8B5CF6',
+  },
+  {
+    icon: <Cpu className="w-4 h-4" />,
+    title: 'AI & ML Microservices',
+    desc: 'TensorFlow, PyTorch, Gemini & OpenAI APIs with async background queues.',
+    color: '#34D399',
+  },
+];
+
+const AboutSection = ({ profile }) => {
   return (
     <section id="about" className="py-24 relative overflow-hidden">
-      
-      {/* Dynamic Background Glows */}
-      <div className="absolute top-1/3 -left-20 w-[450px] h-[450px] bg-white/[0.02] rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-10 -right-20 w-[400px] h-[400px] bg-emerald-500/[0.03] rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center space-y-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-xs font-mono font-semibold shadow-xs">
-            <Layers className="w-3.5 h-3.5 text-white/40" />
-            <span>Engineering Profile & Technical Foundation</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-            Software Engineering & <span className="text-white underline decoration-white/20 underline-offset-8 decoration-2">Core Foundation</span>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+
+        {/* Header */}
+        <div className="text-center space-y-3 mb-14">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium border"
+            style={{ background: 'rgba(59,130,246,0.08)', borderColor: 'rgba(59,130,246,0.2)', color: '#60A5FA' }}>
+            About Me
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Engineering Mindset & Core Skills
           </h2>
-          <p className="text-white/45 text-sm sm:text-base max-w-2xl mx-auto">
-            Specializing in high-throughput enterprise systems, robust distributed patterns, and responsive full-stack applications.
+          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+            Building resilient backend systems, distributed architectures, and clean full-stack web apps.
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-6">
-          
-          {/* Engineering Philosophy & Competencies */}
-          <div className="rounded-2xl bg-[#111111] border border-white/8 p-6 sm:p-8 backdrop-blur-xl shadow-lg space-y-5 hover:border-white/15 transition-all duration-300">
-            
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-white/6 text-white/70 border border-white/8 shadow-xs">
-                <Code2 className="w-6 h-6" />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          {/* Bio card */}
+          <div className="lg:col-span-1 rounded-2xl p-6 border space-y-5"
+            style={{ background: 'rgba(8,15,30,0.8)', borderColor: 'rgba(59,130,246,0.1)' }}>
+
+            <div className="flex items-center gap-3 pb-4 border-b border-white/6">
+              <div className="p-2.5 rounded-xl border" style={{ background: 'rgba(59,130,246,0.1)', borderColor: 'rgba(59,130,246,0.2)' }}>
+                <GraduationCap className="w-5 h-5 text-blue-400" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white font-display">Engineering Mindset & System Reliability</h3>
-                <p className="text-xs font-mono text-white/40 font-semibold">Clean Code • Concurrency Control • Enterprise Scalability</p>
+                <h3 className="text-sm font-bold text-white">BE Computer Engineering</h3>
+                <p className="text-[11px] text-slate-500 font-mono">SPPU · 2022–2026</p>
               </div>
             </div>
 
-            <p className="text-white/50 text-sm sm:text-base leading-relaxed">
-              I am a final-year Computer Engineering undergraduate at 
-              <strong className="text-white/80 font-semibold"> Savitribai Phule Pune University (SPPU)</strong> with an academic score of <strong className="text-white/80 font-semibold">CGPA {profile?.cgpa || '8.00+'}</strong>. 
-              My focus centers on engineering robust backend architectures, distributed transaction safety, and clean full-stack web applications.
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Final-year student at <strong className="text-slate-200">Savitribai Phule Pune University</strong> with
+              CGPA <strong className="text-blue-400">{profile?.cgpa || '8.00+'}</strong>/10.
+              My focus is engineering robust backend architectures, distributed transaction safety, and full-stack web applications.
             </p>
 
-            <p className="text-white/50 text-sm sm:text-base leading-relaxed">
-              Having reached the finals in <strong className="text-white/80 font-semibold">3 national hackathons </strong> 
-              (including MIT ADT Fintech Top 7 and VIT APEX Top 50 out of 2,300+ teams), I build production-grade solutions using Spring Boot, Hibernate/JPA, Redis distributed locking, and modern React interfaces.
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Finalist in <strong className="text-slate-200">3 national hackathons</strong> — MIT ADT Fintech (Top 7),
+              VIT APEX (Top 50 of 2,300+ teams), and YOLO. Delivered real-world software across web development & ML internships.
             </p>
 
-            {/* 4 Pillars Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-              
-              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/8 hover:border-white/16 hover:bg-white/[0.07] transition-all duration-300 flex items-start gap-3 group/p1 shadow-xs">
-                <div className="p-2 rounded-lg bg-white/6 text-white/60 group-hover/p1:scale-105 transition-transform">
-                  <Server className="w-4 h-4" />
-                </div>
-                <div className="text-xs space-y-0.5">
-                  <span className="text-white/80 font-bold block transition-colors">Java & Spring Boot Core</span>
-                  <span className="text-white/40 leading-snug">Spring MVC, Security (JWT), Data JPA, Hibernate ORM, RESTful API design.</span>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/8 hover:border-white/16 hover:bg-white/[0.07] transition-all duration-300 flex items-start gap-3 group/p2 shadow-xs">
-                <div className="p-2 rounded-lg bg-white/6 text-white/60 group-hover/p2:scale-105 transition-transform">
-                  <Zap className="w-4 h-4" />
-                </div>
-                <div className="text-xs space-y-0.5">
-                  <span className="text-white/80 font-bold block transition-colors">Concurrency & Distributed Safety</span>
-                  <span className="text-white/40 leading-snug">Redis distributed locks (`SETNX`), Optimistic Locking (`@Version`), ACID flows.</span>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/8 hover:border-white/16 hover:bg-white/[0.07] transition-all duration-300 flex items-start gap-3 group/p3 shadow-xs">
-                <div className="p-2 rounded-lg bg-white/6 text-white/60 group-hover/p3:scale-105 transition-transform">
-                  <Layers className="w-4 h-4" />
-                </div>
-                <div className="text-xs space-y-0.5">
-                  <span className="text-white/80 font-bold block transition-colors">Full-Stack React & Modern UI</span>
-                  <span className="text-white/40 leading-snug">Interactive frontend web applications, TailwindCSS, and client-side integration.</span>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/8 hover:border-white/16 hover:bg-white/[0.07] transition-all duration-300 flex items-start gap-3 group/p4 shadow-xs">
-                <div className="p-2 rounded-lg bg-white/6 text-white/60 group-hover/p4:scale-105 transition-transform">
-                  <Cpu className="w-4 h-4" />
-                </div>
-                <div className="text-xs space-y-0.5">
-                  <span className="text-white/80 font-bold block transition-colors">AI & ML Microservices</span>
-                  <span className="text-white/40 leading-snug">TensorFlow, PyTorch, Gemini & OpenAI APIs with `@Async` background queues.</span>
-                </div>
-              </div>
-
+            {/* CGPA badge */}
+            <div className="pt-3 border-t border-white/6 flex items-center justify-between">
+              <span className="text-xs text-slate-500 font-mono">Academic Score</span>
+              <span className="px-3 py-1 rounded-full text-xs font-bold font-mono"
+                style={{ background: 'rgba(59,130,246,0.15)', color: '#60A5FA', border: '1px solid rgba(59,130,246,0.25)' }}>
+                CGPA: {profile?.cgpa || '8.00+'} / 10
+              </span>
             </div>
           </div>
 
-          {/* Academic Credential Banner */}
-          <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-white/6 text-white/60 shadow-xs border border-white/8">
-                <GraduationCap className="w-6 h-6" />
+          {/* Pillars grid */}
+          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {pillars.map((p, i) => (
+              <div
+                key={i}
+                className="rounded-2xl p-5 border transition-all duration-300 hover:-translate-y-1 group"
+                style={{ background: 'rgba(8,15,30,0.8)', borderColor: 'rgba(255,255,255,0.06)' }}
+                onMouseEnter={e => e.currentTarget.style.borderColor = `${p.color}25`}
+                onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'}
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 rounded-lg" style={{ background: `${p.color}15`, color: p.color }}>
+                    {p.icon}
+                  </div>
+                  <h4 className="text-sm font-semibold text-white">{p.title}</h4>
+                </div>
+                <p className="text-xs text-slate-400 leading-relaxed">{p.desc}</p>
               </div>
-              <div>
-                <h4 className="text-sm font-bold text-white/80">BE in Computer Engineering</h4>
-                <p className="text-xs text-white/40 font-medium">SPPU University • 2023 - Present • Computer Engineering Specialization</p>
-              </div>
-            </div>
-            <span className="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-white text-[#0A0A0A] shadow-xs">
-              CGPA: {profile?.cgpa || '8.00+'}
-            </span>
+            ))}
           </div>
-
         </div>
 
       </div>

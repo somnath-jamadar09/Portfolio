@@ -23,46 +23,48 @@ const Projects = ({ projects = [] }) => {
     : projects.filter(p => p.category.toLowerCase().includes(selectedCategory.toLowerCase()) || p.category === selectedCategory);
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-[#0A0A0A]">
+    <section id="projects" className="py-24 relative overflow-hidden">
       
       {/* Background radial dark glow */}
-      <div className="absolute top-1/3 right-0 w-96 h-96 bg-white/[0.02] rounded-full blur-[130px] pointer-events-none" />
+
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-xs font-mono font-semibold shadow-xs">
-            <FolderGit2 className="w-3.5 h-3.5 text-white/40" />
-            <span>Featured Software Engineering Projects</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-            High-Impact <span className="text-white underline decoration-white/20 underline-offset-8 decoration-2">Engineering Systems</span>
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium border"
+            style={{ background: 'rgba(59,130,246,0.08)', borderColor: 'rgba(59,130,246,0.2)', color: '#60A5FA' }}>
+            <FolderGit2 className="w-3.5 h-3.5" />
+            Featured Projects
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Engineering Projects
           </h2>
-          <p className="text-white/45 text-sm sm:text-base max-w-2xl mx-auto">
-            Architected with Spring Boot, ACID transactions, Redis distributed caching, and modern React interfaces.
+          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+            Architected with Spring Boot, ACID transactions, Redis distributed caching, and React.
           </p>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-all ${
+              className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${
                 selectedCategory === cat
-                  ? 'bg-white text-[#0A0A0A] shadow-[0_4px_14px_rgba(255,255,255,0.1)]'
-                  : 'bg-white/5 text-white/50 hover:text-white hover:bg-white/10 border border-white/8 shadow-xs'
+                  ? 'text-white'
+                  : 'text-slate-400 hover:text-white border border-white/8 bg-white/3 hover:bg-white/6'
               }`}
+              style={selectedCategory === cat ? { background: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.3)', color: '#60A5FA' } : {}}
             >
-              {cat === 'All' ? '⚡ All Projects' : cat.split('&')[0].trim()}
+              {cat === 'All' ? 'All Projects' : cat.split('&')[0].trim()}
             </button>
           ))}
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {filteredProjects.map((project) => {
             const techList = project.techList || (project.tech_stack ? project.tech_stack.split(',').map(t => t.trim()) : []);
             const highlights = project.highlights || [];
@@ -70,7 +72,10 @@ const Projects = ({ projects = [] }) => {
             return (
               <div
                 key={project.id || project.title}
-                className="rounded-2xl bg-[#111111] border border-white/8 hover:border-white/18 p-6 sm:p-7 backdrop-blur-xl transition-all duration-300 hover:shadow-xl hover:shadow-black/50 flex flex-col justify-between group relative overflow-hidden"
+                className="rounded-2xl border p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group relative overflow-hidden"
+                style={{ background: 'rgba(8,15,30,0.85)', borderColor: 'rgba(255,255,255,0.06)' }}
+                onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(59,130,246,0.2)'}
+                onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'}
               >
                 {/* Top Line */}
                 <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -78,7 +83,7 @@ const Projects = ({ projects = [] }) => {
                 <div className="space-y-4">
                   {/* Top Bar */}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-white/6 text-white/55 border border-white/8">
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium text-slate-400 border border-white/8" style={{ background: 'rgba(255,255,255,0.04)' }}>
                       {project.category}
                     </span>
 
@@ -97,16 +102,15 @@ const Projects = ({ projects = [] }) => {
 
                   {/* Title & Tagline */}
                   <div>
-                    <h3 className="text-xl font-bold text-white/90 group-hover:text-white transition-colors">
+                    <h3 className="text-lg font-bold text-slate-100 group-hover:text-white transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-white/40 font-mono mt-1 font-semibold leading-snug">
+                    <p className="text-xs text-slate-500 font-mono mt-1 font-medium leading-snug">
                       {project.tagline}
                     </p>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-white/45 text-xs sm:text-sm leading-relaxed font-normal">
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                     {project.description}
                   </p>
 
@@ -135,7 +139,8 @@ const Projects = ({ projects = [] }) => {
                     {techList.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-0.5 rounded text-[11px] font-mono font-medium bg-white/[0.04] text-white/50 border border-white/8"
+                        className="px-2.5 py-0.5 rounded text-[11px] font-mono font-medium text-slate-400 border border-white/8"
+                        style={{ background: 'rgba(255,255,255,0.04)' }}
                       >
                         {tech}
                       </span>
@@ -145,7 +150,8 @@ const Projects = ({ projects = [] }) => {
                   <div className="flex items-center gap-3 pt-2">
                     <button
                       onClick={() => setActiveModalProject(project)}
-                      className="flex-1 py-2.5 rounded-xl bg-white hover:bg-white/90 text-[#0A0A0A] font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-[0_4px_14px_rgba(255,255,255,0.08)] hover:scale-[1.01] active:scale-[0.99]"
+                      className="flex-1 py-2.5 rounded-xl font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99] text-white"
+                      style={{ background: 'linear-gradient(135deg, #3B82F6, #6D28D9)' }}
                     >
                       <Layers className="w-3.5 h-3.5" />
                       <span>Inspect System Specs</span>
@@ -155,7 +161,8 @@ const Projects = ({ projects = [] }) => {
                       href={project.github_url || 'https://github.com/somnath-jamadar09'}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/60 hover:text-white border border-white/8 font-mono text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+                      className="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white border border-white/8 hover:border-white/16 font-mono text-xs font-semibold flex items-center gap-1.5 transition-all"
+                      style={{ background: 'rgba(255,255,255,0.04)' }}
                     >
                       <span>Code</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -172,8 +179,8 @@ const Projects = ({ projects = [] }) => {
 
       {/* Project Deep Dive Modal */}
       {activeModalProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-3xl max-h-[90vh] bg-[#111111] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-8 overflow-y-auto space-y-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(12px)' }}>
+          <div className="relative w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl p-6 sm:p-8 overflow-y-auto space-y-6 border" style={{ background: 'rgba(8,15,30,0.98)', borderColor: 'rgba(59,130,246,0.15)' }}>
             
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-4 border-b border-white/8 pb-4">

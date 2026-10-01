@@ -13,52 +13,50 @@ const ExperienceTimeline = ({ experiences = [], education = [] }) => {
   const [tab, setTab] = useState('experience');
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-[#0A0A0A]">
+    <section id="experience" className="py-24 relative overflow-hidden">
       
       {/* Background Glow */}
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
+
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-xs font-mono font-semibold shadow-xs">
-            <Briefcase className="w-3.5 h-3.5 text-white/40" />
-            <span>Career Milestones</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-            Experience & <span className="text-white underline decoration-white/20 underline-offset-8 decoration-2">Education</span>
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium border"
+            style={{ background: 'rgba(59,130,246,0.08)', borderColor: 'rgba(59,130,246,0.2)', color: '#60A5FA' }}>
+            <Briefcase className="w-3.5 h-3.5" />
+            Career Milestones
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Experience & <span className="text-blue-400">Education</span>
           </h2>
-          <p className="text-white/45 text-sm sm:text-base max-w-2xl mx-auto">
-            Practical software engineering internships and academic milestones in Computer Engineering.
+          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+            Practical software engineering internships and academic milestones.
           </p>
         </div>
 
         {/* Tab Switcher */}
         <div className="flex justify-center mb-12">
-          <div className="p-1 rounded-2xl bg-white/[0.04] border border-white/8 flex items-center gap-1 shadow-inner">
+          <div className="p-1 rounded-xl border flex items-center gap-1" style={{ background: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.08)' }}>
             <button
               onClick={() => setTab('experience')}
-              className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold font-mono transition-all ${
-                tab === 'experience'
-                  ? 'bg-white text-[#0A0A0A] shadow-sm'
-                  : 'text-white/45 hover:text-white'
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                tab === 'experience' ? 'text-white' : 'text-slate-400 hover:text-white'
               }`}
+              style={tab === 'experience' ? { background: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.25)', color: '#60A5FA' } : {}}
             >
-              <Briefcase className={`w-4 h-4 ${tab === 'experience' ? 'text-[#0A0A0A]' : 'text-white/35'}`} />
+              <Briefcase className="w-4 h-4" />
               <span>Work Internships</span>
             </button>
-
             <button
               onClick={() => setTab('education')}
-              className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold font-mono transition-all ${
-                tab === 'education'
-                  ? 'bg-white text-[#0A0A0A] shadow-sm'
-                  : 'text-white/45 hover:text-white'
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                tab === 'education' ? 'text-white' : 'text-slate-400 hover:text-white'
               }`}
+              style={tab === 'education' ? { background: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.25)', color: '#60A5FA' } : {}}
             >
-              <GraduationCap className={`w-4 h-4 ${tab === 'education' ? 'text-[#0A0A0A]' : 'text-white/35'}`} />
-              <span>Academic Education</span>
+              <GraduationCap className="w-4 h-4" />
+              <span>Education</span>
             </button>
           </div>
         </div>
@@ -81,7 +79,10 @@ const ExperienceTimeline = ({ experiences = [], education = [] }) => {
                   </div>
 
                   {/* Experience Card */}
-                  <div className="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] ml-12 md:ml-0 rounded-2xl bg-[#111111] border border-white/8 group-hover:border-white/16 p-6 backdrop-blur-xl shadow-md hover:shadow-xl transition-all">
+                  <div className="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] ml-12 md:ml-0 rounded-2xl border p-5 backdrop-blur-xl shadow-md transition-all"
+                    style={{ background: 'rgba(8,15,30,0.85)', borderColor: 'rgba(255,255,255,0.06)' }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(59,130,246,0.2)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}>
                     
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-white/6 text-white/55 border border-white/8">
@@ -166,7 +167,10 @@ const ExperienceTimeline = ({ experiences = [], education = [] }) => {
                   </div>
 
                   {/* Education Card */}
-                  <div className="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] ml-12 md:ml-0 rounded-2xl bg-[#111111] border border-white/8 group-hover:border-white/16 p-6 backdrop-blur-xl shadow-md hover:shadow-xl transition-all">
+                  <div className="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] ml-12 md:ml-0 rounded-2xl border p-5 backdrop-blur-xl shadow-md transition-all"
+                    style={{ background: 'rgba(8,15,30,0.85)', borderColor: 'rgba(255,255,255,0.06)' }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(59,130,246,0.2)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}>
                     
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       {edu.score ? (
