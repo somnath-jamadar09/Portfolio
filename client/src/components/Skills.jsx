@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Code2, Sparkles } from 'lucide-react';
 
-// Map skill names to devicon class names (https://devicon.dev/)
-// Format: devicon-<name>-<variant> colored | plain | original
 const TECH_LOGOS = [
   // Programming Languages
   { name: 'Java',         icon: 'devicon-java-plain colored',        category: 'Languages' },
@@ -56,73 +55,69 @@ const Skills = () => {
     : TECH_LOGOS.filter(t => t.category === activeCategory);
 
   return (
-    <section id="skills" className="py-16 sm:py-24 relative overflow-hidden">
+    <section id="skills" className="py-12 sm:py-16 relative overflow-hidden bg-white">
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      {/* Decorative ambient background accents */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-50/60 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
-        <div className="text-center space-y-3 mb-8 sm:mb-12">
-          <span
-            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium border"
-            style={{ background: 'rgba(139,92,246,0.08)', borderColor: 'rgba(139,92,246,0.2)', color: '#A78BFA' }}
-          >
-            Technical Stack
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center space-y-3 mb-5 sm:mb-7"
+        >
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-semibold border border-purple-200 bg-purple-50 text-purple-700 shadow-2xs">
+            <Code2 className="w-3.5 h-3.5" />
+            Full Technical Repertoire
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-            Skills & Technologies
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Skills & Core Toolset
           </h2>
-          <p className="text-slate-400 text-xs sm:text-sm lg:text-base max-w-lg mx-auto">
-            Technologies I use to build production-grade systems.
+          <p className="text-slate-600 text-sm sm:text-base max-w-lg mx-auto">
+            Battle-tested technologies and frameworks utilized to construct high-throughput production systems.
           </p>
-        </div>
+        </motion.div>
 
         {/* Category filter */}
-        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-8">
+        <div className="flex flex-wrap justify-center gap-2 mb-5 sm:mb-6">
           {CATEGORIES.map(cat => {
             const isActive = activeCategory === cat;
             return (
-              <button
+              <motion.button
                 key={cat}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setActiveCategory(cat)}
-                className="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all"
-                style={
+                className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold transition-all ${
                   isActive
-                    ? { background: 'rgba(139,92,246,0.18)', border: '1px solid rgba(139,92,246,0.4)', color: '#C4B5FD' }
-                    : { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#94A3B8' }
-                }
+                    ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25 border border-purple-600'
+                    : 'bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200/80 border border-slate-200/80 shadow-2xs'
+                }`}
               >
                 {cat}
-              </button>
+              </motion.button>
             );
           })}
         </div>
 
-        {/* Logo pills — compact, fits ~2 rows */}
-        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+        {/* Logo pills grid with spring hover micro-animations */}
+        <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 max-w-4xl mx-auto">
           {filtered.map((tech, i) => (
             <motion.div
               key={tech.name}
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.18, delay: i * 0.015 }}
-              whileHover={{ y: -3, scale: 1.04 }}
+              transition={{ duration: 0.2, delay: i * 0.015 }}
+              whileHover={{ y: -4, scale: 1.06 }}
               title={tech.name}
-              className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg cursor-default group transition-all"
-              style={{
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.07)',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = 'rgba(139,92,246,0.1)';
-                e.currentTarget.style.borderColor = 'rgba(139,92,246,0.3)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)';
-              }}
+              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs hover:shadow-lg hover:shadow-purple-500/10 hover:border-purple-300 transition-all cursor-default group"
             >
-              <i className={`${tech.icon} text-lg sm:text-xl leading-none`} />
-              <span className="text-[10px] sm:text-[11px] font-medium text-slate-400 group-hover:text-slate-200 transition-colors whitespace-nowrap">
+              <i className={`${tech.icon} text-xl sm:text-2xl leading-none`} />
+              <span className="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-purple-700 transition-colors whitespace-nowrap">
                 {tech.name}
               </span>
             </motion.div>
