@@ -1,29 +1,101 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFFFFF" />
-    <title>Somnath Jamadar | Full-Stack & Backend Engineer | Java & Spring Boot Specialist</title>
-    <meta name="description" content="Portfolio of Somnath Jamadar - Final-year Computer Engineering Student at SPPU, Backend & Distributed Systems Specialist (Java, Spring Boot, React, MySQL, Redis, AWS)." />
-    <meta name="keywords" content="Somnath Jamadar, Software Engineer, Backend Engineer, Java, Spring Boot, React, Distributed Systems, SPPU Pune, Microservices, Portfolio" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Somnath Jamadar — Full-Stack &amp; Backend Engineer (Java &amp; Spring Boot)</title>
+    <meta
+      name="description"
+      content="Somnath Jamadar is a Full-Stack &amp; Backend Engineer at SPPU (CGPA 8.00+) building resilient distributed systems, Spring Boot microservices, and interactive React web applications."
+    />
+    <meta
+      name="keywords"
+      content="Somnath Jamadar, Software Engineer, Backend Engineer, Java, Spring Boot, React, Distributed Systems, SPPU Pune, Microservices, Portfolio"
+    />
     <meta name="author" content="Somnath Jamadar" />
+    <meta name="theme-color" content="#05080E" />
+    <meta name="color-scheme" content="dark" />
 
-    <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Somnath Jamadar | Backend & Full-Stack Engineer" />
-    <meta property="og:description" content="Portfolio of Somnath Jamadar - Java, Spring Boot, Distributed Systems, Microservices & Full Stack Web Architectures." />
-    
-    <!-- Devicons (technology logos) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <!-- Open Graph / LinkedIn -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Somnath Jamadar" />
+    <meta property="og:title" content="Somnath Jamadar — Full-Stack &amp; Backend Engineer" />
+    <meta
+      property="og:description"
+      content="Java, Spring Boot, Distributed Systems, Microservices &amp; React — from the click to the database and back."
+    />
+    <meta property="profile:first_name" content="Somnath" />
+    <meta property="profile:last_name" content="Jamadar" />
 
-    <!-- Google Fonts: Inter, JetBrains Mono, Outfit -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="/images/monogram.svg" type="image/svg+xml" />
+
+    <!-- Google Fonts: Lato (Display/Sans/Italic) & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Somnath Jamadar",
+        "jobTitle": "Full-Stack & Backend Engineer",
+        "description": "Computer Engineering student at SPPU specializing in Java, Spring Boot, Distributed Systems, and React.js.",
+        "email": "mailto:jamadarsomnath0930@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Savitribai Phule Pune University (SPPU)" },
+        "knowsAbout": ["Java", "Spring Boot", "Hibernate", "React", "Node.js", "MySQL", "PostgreSQL", "Redis", "Docker", "AWS", "Python", "FastAPI"],
+        "sameAs": ["https://www.linkedin.com/in/somnath-jamadar", "https://github.com/somnath-jamadar09"]
+      }
+    </script>
+
+    <!-- Pre-paint 3D & boot gate -->
+    <script>
+      (function (d) {
+        d.classList.replace('no-js', 'js');
+        var t = null;
+        try {
+          t = localStorage.getItem('sj-3d');
+          if (t) d.dataset.world = t;
+        } catch (e) {}
+        var webgl = function () {
+          try {
+            var gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+            if (!gl) return false;
+            var r = String(gl.getParameter(gl.RENDERER));
+            if (/webkit webgl|^mozilla$/i.test(r)) {
+              var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+              if (dbg) r = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL));
+            }
+            var lose = gl.getExtension('WEBGL_lose_context');
+            if (lose) lose.loseContext();
+            return /[?&]forceWorld/.test(location.search) || !/swiftshader|llvmpipe|softpipe|basic render|software|mesa offscreen/i.test(r);
+          } catch (e) {
+            return false;
+          }
+        };
+        var boot = false;
+        try {
+          var mm = function (q) { return window.matchMedia && matchMedia(q).matches; };
+          var seen = sessionStorage.getItem('sj-seen');
+          var cores = navigator.hardwareConcurrency || 8;
+          var mem = navigator.deviceMemory || 8;
+          var saveData = navigator.connection && navigator.connection.saveData;
+          var shortSide = Math.min(screen.width, screen.height);
+          boot = !seen && t !== 'off' && !saveData && mm('(hover: hover) and (pointer: fine)') &&
+            !mm('(prefers-reduced-motion: reduce)') && cores > 2 && mem > 2 && shortSide >= 640 &&
+            (window.__sjGL = webgl());
+        } catch (e) {}
+        if (boot) d.dataset.boot = 'on';
+        else d.classList.add('hero-css');
+      })(document.documentElement);
+    </script>
   </head>
-  <body class="text-slate-900 font-sans antialiased overflow-x-hidden bg-white selection:bg-blue-100 selection:text-blue-900">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

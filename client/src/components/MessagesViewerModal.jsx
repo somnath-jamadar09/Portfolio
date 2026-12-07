@@ -51,11 +51,11 @@ const MessagesViewerModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-4xl h-[88vh] max-h-[620px] bg-[#111111] border border-white/8 rounded-2xl shadow-2xl flex flex-col overflow-hidden font-sans">
+    <div className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-4 bg-[#05080ee6] backdrop-blur-md">
+      <div className="relative w-full max-w-4xl h-[88vh] max-h-[620px] bg-[#080d15] border border-[#1b283a] rounded-2xl shadow-[0_30px_90px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden font-sans">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-[#141414] border-b border-white/8">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#0c131e] border-b border-[#1b283a]">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-white/6 text-white/60 border border-white/8">
               <Database className="w-5 h-5" />
@@ -93,7 +93,7 @@ const MessagesViewerModal = ({ isOpen, onClose }) => {
         <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
           
           {/* Left: Messages List */}
-          <div className="w-full md:w-5/12 border-r border-white/8 overflow-y-auto p-4 space-y-2.5 bg-[#0D0D0D]/50">
+          <div className={`w-full md:w-5/12 border-r border-white/8 overflow-y-auto p-4 space-y-2.5 bg-[#0D0D0D]/50 ${selectedMessage ? 'hidden md:block' : 'block'}`}>
             {loading && messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-48 text-white/35 font-mono text-xs gap-2">
                 <RefreshCw className="w-5 h-5 animate-spin text-white/50" />
@@ -147,9 +147,16 @@ const MessagesViewerModal = ({ isOpen, onClose }) => {
           </div>
 
           {/* Right: Message Details */}
-          <div className="w-full md:w-7/12 p-6 overflow-y-auto bg-[#0F0F0F] flex flex-col justify-between">
+          <div className={`w-full md:w-7/12 p-5 sm:p-6 overflow-y-auto bg-[#0F0F0F] flex flex-col justify-between ${selectedMessage ? 'flex' : 'hidden md:flex'}`}>
             {selectedMessage ? (
               <div className="space-y-6">
+                <button
+                  type="button"
+                  onClick={() => setSelectedMessage(null)}
+                  className="md:hidden inline-flex items-center gap-1.5 text-xs font-mono text-[#5cc8ff] mb-2"
+                >
+                  ← Back to messages
+                </button>
                 
                 <div className="border-b border-white/8 pb-4 space-y-2">
                   <div className="flex items-center justify-between">

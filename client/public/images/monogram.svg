@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" fill="none">
+  <defs>
+    <linearGradient id="sj-grad" x1="0" y1="0" x2="200" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12B06A" />
+      <stop offset="48%" stop-color="#34E58C" />
+      <stop offset="100%" stop-color="#5CC8FF" />
+    </linearGradient>
+  </defs>
+  <!-- Left bracket / terminal chevron -->
+  <path d="M6 10L18 20L6 30" stroke="url(#sj-grad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Geometric S -->
+  <path d="M56 10H34C29.5 10 27 12.5 27 15.5C27 18.5 29.5 20 34 20H49C53.5 20 56 21.8 56 25C56 28.2 53.5 30 49 30H27" stroke="url(#sj-grad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Geometric J -->
+  <path d="M72 10H98M88 10V24.5C88 28 85 30 80.5 30H74C70 30 68 28 68 25.5" stroke="url(#sj-grad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Slash & node -->
+  <path d="M112 31L124 9" stroke="#5CC8FF" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+  <!-- Wordmark DEV -->
+  <text x="134" y="27" fill="#E4ECF3" font-family="Lato, system-ui, sans-serif" font-weight="900" font-size="18" letter-spacing="3.5">DEV</text>
+  <!-- Live dot -->
+  <circle cx="190" cy="20" r="4" fill="#34E58C" />
+</svg>

@@ -1,21 +1,22 @@
 export const resumeData = {
   profile: {
     name: 'Somnath Jamadar',
-    title: 'Full-Stack & Backend Engineer | Java & Spring Boot Specialist',
-    headline: 'Final-year Computer Engineering student at SPPU (CGPA 8.00+) crafting resilient distributed systems, high-throughput Spring Boot microservices, and responsive web applications.',
+    title: 'Java Full Stack Developer | Bachelor of Engineering (CSE)',
+    headline: 'Final-year B.E. (CSE) Java Full Stack Developer at SPPU (8.04 CGPA) building RESTful APIs with Spring Boot, Spring Security, JWT, Hibernate/JPA, MySQL, Redis, and React.js frontends.',
     email: 'jamadarsomnath0930@gmail.com',
     phone: '+91 9545737051',
     location: 'Pune, Maharashtra, India',
-    cgpa: '8.00+',
+    cgpa: '8.04',
+    resume_url: '/Somnath_Jamadar_Resume.pdf',
     github_url: 'https://github.com/somnath-jamadar09',
     linkedin_url: 'https://www.linkedin.com/in/somnath-jamadar',
-    summary: 'Final-year Computer Engineering student at SPPU (CGPA 8.00+) . Works with Core Java, Spring Boot, Spring MVC, Hibernate/JPA, and REST APIs on the backend, React.js on the frontend, and has a solid DSA-in-Java base. Reached the finals in two hackathons; interned in full stack development and machine learning.',
-    bio: 'Passionate Software Engineer specializing in scalable backend architectures, distributed systems, and modern full-stack web applications. Experienced in developing enterprise-grade systems with Spring Boot, ACID-compliant transactional flows, Redis caching, microservices, and React.js frontends. Reached national-level hackathon finals and delivered high-impact software solutions.'
+    summary: 'Final-year B.E. (CSE) Java Full Stack Developer with a strong foundation in Core Java, OOP, Collections and Exception Handling, building RESTful APIs with Spring Boot, Spring MVC, Spring Security, JWT, Hibernate/JPA and MySQL, plus MongoDB, PostgreSQL and Redis. Experienced in React.js frontends, API testing with Postman and Swagger, version control with Git/GitHub, and Docker / Docker Compose deployment.',
+    bio: 'Top 7 finalist at Devfusion 4.O (IIT Bombay) and finalist in multiple national hackathons; interned in full stack development (CodSoft) and machine learning (Prodigy Infotech). Seeking a Java Full Stack Engineer role or internship with PPO opportunity.'
   },
   stats: {
-    cgpa: '8.00+ / 10.0',
-    hackathons: '3x Finalist',
-    projectsCount: '4+ Core',
+    cgpa: '8.04 / 10.0',
+    hackathons: '4x Finalist',
+    projectsCount: '3+ Core',
     certificationsCount: 'Verified Proofs',
     primaryStack: 'Java & Spring Boot'
   },
@@ -144,27 +145,27 @@ export const resumeData = {
   education: [
     {
       id: 1,
-      degree: 'BE (Computer Engineering)',
-      institution: 'SPPU University (Savitribai Phule Pune University)',
-      duration: '2023 - Present',
-      score: 'CGPA: 8.00+ / 10',
-      details: 'Specialization in Software Engineering, Distributed Systems, Data Structures & Algorithms in Java, Database Management Systems, Computer Networks, and Operating Systems.'
+      degree: 'BE (CSE)',
+      institution: 'Savitribai Phule Pune University (SPPU)',
+      duration: '2023 - 2027 (Expected)',
+      score: '8.04 CGPA',
+      details: 'Specialization in Java Full Stack Engineering, Data Structures & Algorithms (Java), System Design, Database Management Systems, Operating Systems, and Computer Networks.'
     },
     {
       id: 2,
-      degree: 'Class 12th HSC Board',
-      institution: 'Maharashtra State Board of Secondary & Higher Secondary Education',
+      degree: 'Class 12th (HSC)',
+      institution: 'Maharashtra State Board (HSC Board)',
       duration: '2021 - 2022',
-      score: null,
+      score: '79.17%',
       details: 'Science Stream (Physics, Chemistry, Mathematics, Computer Science). Built foundational expertise in analytical problem-solving and algorithmic thinking.'
     },
     {
       id: 3,
-      degree: 'Class 10th SSC Board',
-      institution: 'Maharashtra State Board of Secondary & Higher Secondary Education',
+      degree: 'Class 10th (SSC)',
+      institution: 'Maharashtra State Board (SSC Board)',
       duration: '2019 - 2020',
-      score: null,
-      details: 'Secondary School Certificate examination with comprehensive foundation across Mathematics, Science, and English.'
+      score: '96.00%',
+      details: 'Secondary School Certificate examination with distinction across Mathematics, Science, and English.'
     }
   ],
   achievements: [

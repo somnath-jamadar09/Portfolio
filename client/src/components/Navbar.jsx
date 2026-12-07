@@ -1,237 +1,245 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, Menu, X, Terminal, Sparkles } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Mail, Cpu, ArrowUpRight } from 'lucide-react';
+import { SECTIONS, usePrefs, scrollStore, showToast } from '../context/PrefsContext';
 
-const Navbar = ({ onOpenTerminal }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-  const [scrollProgress, setScrollProgress] = useState(0);
+export default function Navbar({ activeSection, onOpenResume, onOpenArchitecture }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { worldOn, capable, probed, setToggle } = usePrefs();
+
+  const navItems = SECTIONS.filter((s) => s.id !== 'home');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) setScrollProgress((window.scrollY / totalScroll) * 100);
-
-      const sections = ['hero', 'about', 'projects', 'architecture', 'skills', 'experience', 'achievements', 'contact'];
-      const current = sections.find(section => {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          return rect.top <= 200 && rect.bottom >= 150;
-        }
-        return false;
-      });
-      if (current) setActiveSection(current);
-      else if (window.scrollY < 100) setActiveSection('hero');
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
     };
+  }, [mobileOpen]);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const handleLinkClick = (e, id) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (scrollStore.lenis) {
+      scrollStore.lenis.scrollTo(target, { duration: 1.05 });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
-  const navLinks = [
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Projects', href: '#projects', id: 'projects' },
-    { name: 'Architecture', href: '#architecture', id: 'architecture' },
-    { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Experience', href: '#experience', id: 'experience' },
-    { name: 'Contact', href: '#contact', id: 'contact' },
-  ];
+  const handleToggle3D = () => {
+    if (probed && !capable) {
+      showToast("3D isn't available on this device", 'info');
+      return;
+    }
+    const next = worldOn ? 'off' : 'on';
+    setToggle(next);
+    showToast(next === 'on' ? '3D scene enabled' : '2D circuit mode enabled', 'info', 1800);
+  };
 
   return (
     <>
-      {/* Scroll progress bar with animated gradient */}
-      <div className="fixed top-0 left-0 right-0 h-[3px] bg-slate-100 z-50 pointer-events-none">
-        <div
-          className="h-full transition-all duration-150 rounded-r-full shadow-sm shadow-blue-500/50"
-          style={{
-            width: `${scrollProgress}%`,
-            background: 'linear-gradient(90deg, #2563EB, #4F46E5, #7C3AED)'
-          }}
-        />
-      </div>
-
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.06)]'
-            : 'bg-transparent border-b border-transparent'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full h-16 flex items-center justify-between gap-3 sm:gap-4">
-
-          {/* Brand */}
-          <a href="#" className="flex items-center gap-3 shrink-0 group select-none focus:outline-none">
-            <motion.div 
-              whileHover={{ rotate: [0, -10, 10, 0], scale: 1.08 }}
-              transition={{ duration: 0.4 }}
-              className="w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-xs shadow-md shadow-blue-500/15 border border-blue-200 bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white"
-            >
-              SJ
-            </motion.div>
-            <div className="flex flex-col">
-              <span className="font-bold text-sm text-slate-900 group-hover:text-blue-600 transition-colors leading-tight tracking-tight">
-                Somnath Jamadar
-              </span>
-              <span className="text-[10px] text-slate-500 font-mono leading-tight flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Backend & Full-Stack SDE
-              </span>
-            </div>
+      <header className="site-header">
+        <div className="site-header__bar glass">
+          <a
+            href="#home"
+            onClick={(e) => handleLinkClick(e, 'home')}
+            className="site-header__logo"
+            aria-label="Somnath Jamadar — home"
+          >
+            <img src="/images/monogram.svg" alt="SJ" width="72" height="15" decoding="async" />
           </a>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1 bg-slate-100/70 p-1 rounded-xl border border-slate-200/60 shadow-inner">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
-                    isActive
-                      ? 'text-blue-600'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavBg"
-                      className="absolute inset-0 rounded-lg bg-white shadow-xs border border-slate-200/80"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{link.name}</span>
-                </a>
-              );
-            })}
+          <nav className="site-header__nav" aria-label="Primary">
+            <ul className="site-header__list">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                    className="site-header__link"
+                    aria-current={activeSection === item.id ? 'true' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          {/* Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Interactive Terminal Trigger Button */}
-            {onOpenTerminal && (
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={onOpenTerminal}
-                className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all shadow-2xs"
-                title="Launch Interactive Terminal (Press ~)"
+          <div className="site-header__actions">
+            {onOpenArchitecture && (
+              <button
+                type="button"
+                onClick={onOpenArchitecture}
+                className="btn btn-ghost site-header__resume"
+                title="Explore System Architecture Visualizer"
               >
-                <Terminal className="w-3.5 h-3.5 text-blue-600" />
-                <span>CLI</span>
-                <span className="text-[9px] px-1 py-0.2 bg-white rounded border border-slate-200 text-slate-400">~</span>
-              </motion.button>
+                <Cpu className="w-3.5 h-3.5 text-[#5cc8ff]" />
+                <span>Arch</span>
+              </button>
             )}
 
-            <a
-              href="https://github.com/somnath-jamadar09"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/60 transition-all shadow-2xs hover:scale-105"
-              title="GitHub Profile"
-            >
-              <Github className="w-4 h-4" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/somnath-jamadar"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 border border-slate-200/60 transition-all shadow-2xs hover:scale-105"
-              title="LinkedIn Profile"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
+            {onOpenResume && (
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="btn btn-ghost site-header__resume"
+                title="View or download résumé"
+              >
+                <span>Résumé</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#34e58c]" />
+              </button>
+            )}
 
-            <motion.a
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              href="#contact"
-              className="h-9 flex items-center gap-1.5 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-white transition-all shadow-md shadow-blue-500/20"
-              style={{ background: 'linear-gradient(135deg, #2563EB, #4F46E5)' }}
-            >
-              <Mail className="w-3.5 h-3.5" />
-              <span>Hire Me</span>
-            </motion.a>
-
-            {/* Mobile / Tablet hamburger button */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation menu"
-              className="lg:hidden h-9 w-9 flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 bg-slate-100 border border-slate-200 transition-colors"
+              type="button"
+              className="world-toggle site-header__toggle"
+              aria-pressed={worldOn ? 'true' : 'false'}
+              aria-disabled={probed && !capable ? 'true' : undefined}
+              onClick={handleToggle3D}
+              title={worldOn ? 'Switch to 2D circuit backdrop' : 'Enable interactive 3D world'}
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              <span className="world-toggle__label">
+                3D<span className="sr-only"> scene</span>
+              </span>
+              <span className="world-toggle__track" aria-hidden="true">
+                <span className="world-toggle__thumb" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon site-header__menu"
+              aria-label="Menu"
+              aria-expanded={mobileOpen ? 'true' : 'false'}
+              aria-controls="mobile-menu"
+              onClick={() => setMobileOpen(true)}
+            >
+              <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile / Tablet Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="lg:hidden bg-white/95 backdrop-blur-2xl border-b border-slate-200 px-4 sm:px-6 pt-3 pb-5 space-y-1.5 overflow-hidden shadow-xl"
+      {/* Mobile Navigation Drawer */}
+      <div
+        id="mobile-menu"
+        className="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        data-open={mobileOpen ? '' : undefined}
+        aria-hidden={!mobileOpen}
+      >
+        <div className="mobile-menu__scrim" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+        <div className="mobile-menu__panel">
+          <div className="mobile-menu__top">
+            <img className="mobile-menu__logo" src="/images/monogram.svg" alt="SJ" width="72" height="15" />
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon"
+              aria-label="Close menu"
+              onClick={() => setMobileOpen(false)}
             >
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.id;
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                      isActive
-                        ? 'bg-blue-50 text-blue-600 border border-blue-200 font-semibold'
-                        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50'
-                    }`}
-                  >
-                    {link.name}
-                  </a>
-                );
-              })}
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
-              {onOpenTerminal && (
+          <nav className="mobile-menu__nav" aria-label="Sections">
+            <ol className="mobile-menu__list">
+              {navItems.map((item, idx) => (
+                <li key={item.id} className="mobile-menu__item" style={{ '--i': idx }}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                    className="mobile-menu__link"
+                    aria-current={activeSection === item.id ? 'true' : undefined}
+                  >
+                    <span className="mobile-menu__num" aria-hidden="true">
+                      {item.numeral}
+                    </span>
+                    <span className="mobile-menu__label">{item.label}</span>
+                    <span className="mobile-menu__route" aria-hidden="true">
+                      {item.route}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <div className="mobile-menu__foot" style={{ '--i': navItems.length }}>
+            <div className="flex flex-wrap gap-2 w-full">
+              {onOpenResume && (
                 <button
-                  onClick={() => { setMobileMenuOpen(false); onOpenTerminal(); }}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-mono border border-slate-200 mt-2"
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenResume();
+                  }}
+                  className="btn btn-primary flex-1"
                 >
-                  <Terminal className="w-4 h-4 text-blue-600" />
-                  Launch Interactive CLI
+                  <span>Résumé</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </button>
               )}
-
-              <div className="flex gap-2 pt-3 border-t border-slate-200">
-                <a
-                  href="https://github.com/somnath-jamadar09"
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200 hover:bg-slate-200 transition-colors"
+              {onOpenArchitecture && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenArchitecture();
+                  }}
+                  className="btn btn-ghost flex-1"
                 >
-                  <Github className="w-4 h-4" /> GitHub
-                </a>
+                  <Cpu className="w-4 h-4" />
+                  <span>Architectures</span>
+                </button>
+              )}
+            </div>
+
+            <ul className="mobile-menu__socials">
+              <li>
                 <a
+                  className="btn btn-ghost btn-icon mobile-menu__social"
                   href="https://www.linkedin.com/in/somnath-jamadar"
                   target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-medium border border-blue-200 hover:bg-blue-100 transition-colors"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                 >
-                  <Linkedin className="w-4 h-4" /> LinkedIn
+                  <Linkedin className="w-4 h-4" />
                 </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+              </li>
+              <li>
+                <a
+                  className="btn btn-ghost btn-icon mobile-menu__social"
+                  href="https://github.com/somnath-jamadar09"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              </li>
+              <li>
+                <a
+                  className="btn btn-ghost btn-icon mobile-menu__social"
+                  href="mailto:jamadarsomnath0930@gmail.com"
+                  aria-label="Email"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+              </li>
+            </ul>
+            <p className="mobile-menu__meta t-micro">Pune, India · IST (UTC+5:30)</p>
+          </div>
+        </div>
+      </div>
     </>
   );
-};
-
-export default Navbar;
+}

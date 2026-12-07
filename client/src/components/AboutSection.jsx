@@ -1,170 +1,172 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Server, Zap, Layout, Cpu, GraduationCap, Award, CheckCircle2, ShieldAlert, Sparkles } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Cpu } from 'lucide-react';
+import ChapterHeader from './ChapterHeader';
+import somnathAvatar from '../assets/somnath.png';
+import { scrollStore, usePrefs } from '../context/PrefsContext';
 
-const pillars = [
-  {
-    icon: <Server className="w-5 h-5" />,
-    title: 'Java & Spring Boot Core',
-    desc: 'Spring MVC, Security (JWT + OAuth2), Data JPA, Hibernate ORM, RESTful APIs with Clean Architecture.',
-    color: '#2563EB',
-    bg: 'bg-blue-50',
-    border: 'border-blue-200',
-    tags: ['Spring Boot 3', 'JWT Auth', 'Hibernate', 'REST APIs']
-  },
-  {
-    icon: <Zap className="w-5 h-5" />,
-    title: 'Concurrency & Distributed Safety',
-    desc: 'Redis distributed locks (SETNX), Optimistic Locking (@Version), thread-safe caches, and ACID multi-step flows.',
-    color: '#D97706',
-    bg: 'bg-amber-50',
-    border: 'border-amber-200',
-    tags: ['Redis SETNX', 'Optimistic Locking', 'ACID Transactions', 'Rate Limiting']
-  },
-  {
-    icon: <Layout className="w-5 h-5" />,
-    title: 'Full-Stack & Reactive Interfaces',
-    desc: 'React.js, Next.js, ES6+, TailwindCSS, Framer Motion, and robust RESTful / WebSocket integrations.',
-    color: '#7C3AED',
-    bg: 'bg-purple-50',
-    border: 'border-purple-200',
-    tags: ['React 18', 'TailwindCSS', 'Framer Motion', 'Vite / Next.js']
-  },
-  {
-    icon: <Cpu className="w-5 h-5" />,
-    title: 'AI & ML Microservices',
-    desc: 'TensorFlow, PyTorch, Gemini & OpenAI APIs integrated into high-speed background job processing queues.',
-    color: '#059669',
-    bg: 'bg-emerald-50',
-    border: 'border-emerald-200',
-    tags: ['PyTorch', 'Gemini API', 'Async Queues', 'FastAPI']
-  },
-];
+export default function AboutSection({ profile, stats, onOpenResume, onOpenArchitecture }) {
+  const plateRef = useRef(null);
+  const { finePointer, motion } = usePrefs();
+  const [tiltStyle, setTiltStyle] = useState({});
+  const [sheenVars, setSheenVars] = useState({});
+  const [active, setActive] = useState(false);
 
-const AboutSection = ({ profile }) => {
+  const handlePointerMove = (e) => {
+    if (!finePointer || !motion || !plateRef.current) return;
+    const rect = plateRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    const rx = (0.5 - ny) * 11;
+    const ry = (nx - 0.5) * 13;
+    setTiltStyle({ transform: `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)` });
+    setSheenVars({ '--sx': `${(nx * 100).toFixed(1)}%`, '--sy': `${(ny * 100).toFixed(1)}%` });
+    setActive(true);
+  };
+
+  const handlePointerLeave = () => {
+    setTiltStyle({ transform: 'rotateX(0deg) rotateY(0deg)' });
+    setActive(false);
+  };
+
+  const handleContactJump = (e) => {
+    e.preventDefault();
+    const target = document.getElementById('contact');
+    if (scrollStore.lenis && target) {
+      scrollStore.lenis.scrollTo(target, { duration: 1.05 });
+    } else {
+      target?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section id="about" className="py-12 sm:py-16 relative overflow-hidden bg-slate-50/50">
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      data-section="about"
+      data-station="identity"
+      data-station-side="-1"
+      className="relative section-y"
+    >
+      <div className="container-x">
+        <ChapterHeader
+          id="about-title"
+          numeral="01"
+          eyebrow="01 — GET /about"
+          title="Builder of the whole request"
+          narration="Resilient Spring Boot APIs, distributed locks, and interfaces people touch."
+        />
 
-      {/* Decorative ambient background accents */}
-      <div className="absolute top-0 right-1/4 w-80 h-80 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-purple-100/40 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center space-y-3 mb-6 sm:mb-8"
-        >
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-semibold border border-blue-200 bg-blue-50 text-blue-700 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5" />
-            Engineering Philosophy
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Engineering Mindset & Core Foundations
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
-            Architecting fault-tolerant backend systems, zero-race-condition distributed engines, and responsive modern web experiences.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-
-          {/* Academic & Background Bio Card */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-1 rounded-2xl p-6 sm:p-7 bg-white border border-slate-200/90 shadow-lg shadow-slate-100/80 flex flex-col justify-between group hover:border-blue-300 transition-all duration-300"
-          >
-            <div className="space-y-4">
-              <div className="flex items-center gap-3.5 pb-4 border-b border-slate-100">
-                <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 shadow-xs shrink-0 group-hover:scale-110 transition-transform">
-                  <GraduationCap className="w-6 h-6" />
+        <div className="about__grid">
+          {/* Left Sticky 3D Plate Portrait */}
+          <div className="about__media">
+            <div
+              ref={plateRef}
+              className="plate3d about__plate"
+              data-active={active ? 'true' : undefined}
+              onPointerMove={handlePointerMove}
+              onPointerLeave={handlePointerLeave}
+            >
+              <div className="plate3d__stage" style={tiltStyle}>
+                <span className="plate3d__glow" aria-hidden="true" />
+                <span className="plate3d__slab plate3d__slab--back" aria-hidden="true" />
+                <span className="plate3d__slab plate3d__slab--mid" aria-hidden="true" />
+                <div className="plate3d__face">
+                  <img
+                    className="about__portrait"
+                    src={somnathAvatar}
+                    alt="Somnath Jamadar — Full-Stack and Backend Engineer"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="plate3d__sheen" style={sheenVars} aria-hidden="true" />
+                  <span className="plate3d__edge" aria-hidden="true" />
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 leading-tight">BE Computer Engineering</h3>
-                  <p className="text-xs text-slate-500 font-mono mt-0.5">SPPU · 2022–2026</p>
-                </div>
-              </div>
-
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Final-year undergraduate at <strong className="text-slate-900 font-semibold">Savitribai Phule Pune University</strong> with consistent high academic standing (<strong className="text-blue-600 font-bold">{profile?.cgpa || '8.00+'}</strong>/10 CGPA).
-              </p>
-
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                My passion lies in backend systems that scale under real-world pressure: avoiding overselling in flash sales, securing financial ledger transfers, and structuring clean microservice domains.
-              </p>
-
-              <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-800 space-y-1">
-                <div className="font-bold flex items-center gap-1.5 text-emerald-700">
-                  <Award className="w-4 h-4" /> 3× National Hackathon Finalist
-                </div>
-                <p className="text-[11px] text-emerald-700/90 leading-normal">
-                  MIT ADT Fintech Top 7 & VIT APEX Top 50 of 2,300+ teams nationwide.
-                </p>
               </div>
             </div>
 
-            {/* CGPA badge */}
-            <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-mono font-medium">Cumulative Score</span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs">
-                CGPA: {profile?.cgpa || '8.00+'} / 10
+            <p className="about__now">
+              <span className="live-dot" aria-hidden="true" />
+              <span className="about__now-text">
+                <span className="about__now-role">Java Full Stack Developer</span>
+                <span className="text-[#9dadbe]">SPPU Pune · {profile?.cgpa || '8.04'} CGPA</span>
               </span>
-            </div>
-          </motion.div>
-
-          {/* 4 Pillars Grid */}
-          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            {pillars.map((p, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
-                whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                className="rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-md shadow-slate-100/80 transition-all duration-300 hover:shadow-xl hover:border-slate-300 flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className={`p-2.5 rounded-xl shrink-0 ${p.bg} ${p.border} border shadow-2xs group-hover:scale-110 transition-transform`} style={{ color: p.color }}>
-                      {p.icon}
-                    </div>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                      {p.title}
-                    </h3>
-                  </div>
-
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
-                    {p.desc}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
-                  {p.tags.map((tag, tIdx) => (
-                    <span 
-                      key={tIdx}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-50 text-slate-600 border border-slate-200 group-hover:border-slate-300 transition-colors"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+            </p>
           </div>
 
-        </div>
+          {/* Right Narrative & Facts */}
+          <div className="about__body">
+            <div className="about__bio">
+              <p className="about__lead">
+                {profile?.summary ||
+                  'Final-year Computer Engineering student at SPPU (CGPA 8.00+). Works with Core Java, Spring Boot, Spring MVC, Hibernate/JPA, and REST APIs on the backend, React.js on the frontend, and has a solid DSA-in-Java base.'}
+              </p>
+              <p className="t-body about__para">
+                {profile?.bio ||
+                  'Passionate Software Engineer specializing in scalable backend architectures, distributed systems, and modern full-stack web applications. Experienced in developing enterprise-grade systems with Spring Boot, ACID-compliant transactional flows, Redis caching, microservices, and React.js frontends.'}
+              </p>
+            </div>
 
+            <dl className="about__facts">
+              <div className="about__fact">
+                <dt className="about__label">Based in</dt>
+                <dd className="about__fact-value">{profile?.location || 'Pune, Maharashtra, India'}</dd>
+              </div>
+              <div className="about__fact">
+                <dt className="about__label">Degree</dt>
+                <dd className="about__fact-value">B.E. Computer Engineering (SPPU)</dd>
+              </div>
+              <div className="about__fact">
+                <dt className="about__label">Focus</dt>
+                <dd className="about__fact-value">Java · Spring Boot · React</dd>
+              </div>
+              <div className="about__fact">
+                <dt className="about__label">Time zone</dt>
+                <dd className="about__fact-value">IST (UTC+5:30)</dd>
+              </div>
+            </dl>
+
+            <div className="about__stats-wrap">
+              <dl className="about__stats">
+                <div className="about__stat">
+                  <dt className="about__label">SPPU CGPA</dt>
+                  <dd className="about__stat-value">{profile?.cgpa || '8.04'}</dd>
+                </div>
+                <div className="about__stat">
+                  <dt className="about__label">Hackathons</dt>
+                  <dd className="about__stat-value">4x Finalist</dd>
+                </div>
+                <div className="about__stat">
+                  <dt className="about__label">Skills &amp; tools</dt>
+                  <dd className="about__stat-value tabular-nums">20+</dd>
+                </div>
+                <div className="about__stat">
+                  <dt className="about__label">Core deploys</dt>
+                  <dd className="about__stat-value tabular-nums">{stats?.totalProjects || '3'}+</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="about__reach-row">
+              {onOpenResume && (
+                <button type="button" onClick={onOpenResume} className="btn btn-primary about__resume">
+                  <span>View résumé</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              )}
+              <a href="#contact" onClick={handleContactJump} className="btn btn-ghost about__contact">
+                <span>Get in touch</span>
+                <ArrowDown className="w-4 h-4 about__contact-icon" />
+              </a>
+              {onOpenArchitecture && (
+                <button type="button" onClick={onOpenArchitecture} className="btn btn-ghost">
+                  <Cpu className="w-4 h-4 text-[#5cc8ff]" />
+                  <span>System Architectures</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
-};
-
-export default AboutSection;
+}

@@ -1,132 +1,281 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Code2, Sparkles } from 'lucide-react';
+import {
+  Coffee,
+  Code,
+  FileCode,
+  Server,
+  Database,
+  Network,
+  Terminal,
+  Layers,
+  Zap,
+  HardDrive,
+  Cloud,
+  Box,
+  GitBranch,
+  Layout,
+  Palette,
+  Cpu,
+  PieChart,
+  Sparkles,
+  ArrowDown,
+  ArrowRight,
+} from 'lucide-react';
+import ChapterHeader from './ChapterHeader';
+import { scrollStore } from '../context/PrefsContext';
 
-const TECH_LOGOS = [
-  // Programming Languages
-  { name: 'Java',         icon: 'devicon-java-plain colored',        category: 'Languages' },
-  { name: 'Python',       icon: 'devicon-python-plain colored',      category: 'Languages' },
-  { name: 'JavaScript',   icon: 'devicon-javascript-plain colored',  category: 'Languages' },
-  { name: 'TypeScript',   icon: 'devicon-typescript-plain colored',  category: 'Languages' },
+const ICON_MAP = {
+  Coffee,
+  Code,
+  FileCode,
+  Server,
+  Database,
+  Network,
+  Terminal,
+  Layers,
+  Zap,
+  HardDrive,
+  Cloud,
+  Box,
+  GitBranch,
+  Layout,
+  Palette,
+  Cpu,
+  PieChart,
+  Sparkles,
+};
 
-  // Backend & Architecture
-  { name: 'Spring Boot',  icon: 'devicon-spring-plain colored',      category: 'Backend' },
-  { name: 'Hibernate',    icon: 'devicon-hibernate-plain colored',   category: 'Backend' },
-  { name: 'FastAPI',      icon: 'devicon-fastapi-plain colored',     category: 'Backend' },
-  { name: 'Node.js',      icon: 'devicon-nodejs-plain colored',      category: 'Backend' },
-  { name: 'Django',       icon: 'devicon-django-plain colored',      category: 'Backend' },
-  { name: 'Flask',        icon: 'devicon-flask-original colored',    category: 'Backend' },
-
-  // Databases & Caching
-  { name: 'MySQL',        icon: 'devicon-mysql-plain colored',       category: 'Databases' },
-  { name: 'PostgreSQL',   icon: 'devicon-postgresql-plain colored',  category: 'Databases' },
-  { name: 'MongoDB',      icon: 'devicon-mongodb-plain colored',     category: 'Databases' },
-  { name: 'Redis',        icon: 'devicon-redis-plain colored',       category: 'Databases' },
-
-  // Cloud & Infrastructure
-  { name: 'AWS',          icon: 'devicon-amazonwebservices-plain-wordmark colored', category: 'Cloud' },
-  { name: 'Docker',       icon: 'devicon-docker-plain colored',      category: 'Cloud' },
-  { name: 'Kubernetes',   icon: 'devicon-kubernetes-plain colored',  category: 'Cloud' },
-  { name: 'GitHub',       icon: 'devicon-github-original colored',   category: 'Cloud' },
-  { name: 'Linux',        icon: 'devicon-linux-plain colored',       category: 'Cloud' },
-
-  // Frontend
-  { name: 'React',        icon: 'devicon-react-original colored',    category: 'Frontend' },
-  { name: 'Next.js',      icon: 'devicon-nextjs-plain colored',      category: 'Frontend' },
-  { name: 'TailwindCSS',  icon: 'devicon-tailwindcss-plain colored', category: 'Frontend' },
-  { name: 'HTML5',        icon: 'devicon-html5-plain colored',       category: 'Frontend' },
-  { name: 'CSS3',         icon: 'devicon-css3-plain colored',        category: 'Frontend' },
-
-  // AI & Analytics
-  { name: 'TensorFlow',   icon: 'devicon-tensorflow-original colored', category: 'AI & ML' },
-  { name: 'PyTorch',      icon: 'devicon-pytorch-original colored',  category: 'AI & ML' },
-  { name: 'NumPy',        icon: 'devicon-numpy-plain colored',       category: 'AI & ML' },
-  { name: 'Pandas',       icon: 'devicon-pandas-plain colored',      category: 'AI & ML' },
-  { name: 'OpenAI',       icon: 'devicon-openai-plain colored',      category: 'AI & ML' },
+const GROUPS = [
+  { id: 'all', label: 'All', dot: '#34e58c', ringIdx: null },
+  { id: 'Programming Languages', label: 'Languages', dot: '#ffd9a8', ringIdx: 4 },
+  { id: 'Backend & Architecture', label: 'Backend & API', dot: '#a8e05f', ringIdx: 1 },
+  { id: 'Databases & Caching', label: 'Database & Cache', dot: '#34e58c', ringIdx: 2 },
+  { id: 'Cloud & Infrastructure', label: 'Cloud & DevOps', dot: '#c5cfda', ringIdx: 3 },
+  { id: 'Frontend Technologies', label: 'Frontend', dot: '#5cc8ff', ringIdx: 0 },
+  { id: 'AI & Analytics', label: 'AI & ML', dot: '#ffd9a8', ringIdx: 4 },
 ];
 
-const CATEGORIES = ['All', 'Languages', 'Backend', 'Databases', 'Cloud', 'Frontend', 'AI & ML'];
+const CORE_NAMES = new Set([
+  'Java (Core & Advanced)',
+  'Spring Boot & Spring MVC',
+  'Hibernate & JPA',
+  'MySQL & PostgreSQL',
+  'Redis',
+  'React.js & Next.js',
+]);
 
-const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState('All');
+function getGroupMeta(category) {
+  return GROUPS.find((g) => g.id === category) || { label: category, dot: '#c5cfda', ringIdx: 3 };
+}
 
-  const filtered = activeCategory === 'All'
-    ? TECH_LOGOS
-    : TECH_LOGOS.filter(t => t.category === activeCategory);
+export default function Skills({ skills = [] }) {
+  const [activeGroup, setActiveGroup] = useState('all');
+
+  const filtered = activeGroup === 'all' ? skills : skills.filter((s) => s.category === activeGroup);
+
+  const marqueeNames = skills.length
+    ? skills.map((s) => s.name.replace(/ \(.*\)/, ''))
+    : ['Java', 'Spring Boot', 'Hibernate', 'React', 'Redis', 'MySQL', 'Docker', 'AWS', 'FastAPI'];
 
   return (
-    <section id="skills" className="py-12 sm:py-16 relative overflow-hidden bg-white">
+    <section
+      id="skills"
+      aria-labelledby="skills-title"
+      data-section="skills"
+      data-station="stack"
+      data-station-side="1"
+      className="relative section-y skills"
+    >
+      <div className="container-x">
+        <ChapterHeader
+          id="skills-title"
+          numeral="02"
+          eyebrow="02 — GET /skills"
+          title="The stack I ship with"
+          narration="Java & Spring Boot at the core — with React, Redis, Cloud & AI around it."
+        />
 
-      {/* Decorative ambient background accents */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-50/60 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center space-y-3 mb-5 sm:mb-7"
-        >
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-semibold border border-purple-200 bg-purple-50 text-purple-700 shadow-2xs">
-            <Code2 className="w-3.5 h-3.5" />
-            Full Technical Repertoire
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Skills & Core Toolset
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-lg mx-auto">
-            Battle-tested technologies and frameworks utilized to construct high-throughput production systems.
-          </p>
-        </motion.div>
-
-        {/* Category filter */}
-        <div className="flex flex-wrap justify-center gap-2 mb-5 sm:mb-6">
-          {CATEGORIES.map(cat => {
-            const isActive = activeCategory === cat;
-            return (
-              <motion.button
-                key={cat}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold transition-all ${
-                  isActive
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25 border border-purple-600'
-                    : 'bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200/80 border border-slate-200/80 shadow-2xs'
-                }`}
-              >
-                {cat}
-              </motion.button>
-            );
-          })}
+        {/* Background Marquee */}
+        <div className="skills__marquee" aria-hidden="true">
+          <div className="marquee" style={{ '--marquee-duration': '32s' }}>
+            <div className="marquee__track">
+              {marqueeNames.map((name, i) => (
+                <span key={`a-${i}`} className="marquee__item">
+                  {name}
+                  <span className="marquee__sep" />
+                </span>
+              ))}
+            </div>
+            <div className="marquee__track">
+              {marqueeNames.map((name, i) => (
+                <span key={`b-${i}`} className="marquee__item">
+                  {name}
+                  <span className="marquee__sep" />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Logo pills grid with spring hover micro-animations */}
-        <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 max-w-4xl mx-auto">
-          {filtered.map((tech, i) => (
-            <motion.div
-              key={tech.name}
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.2, delay: i * 0.015 }}
-              whileHover={{ y: -4, scale: 1.06 }}
-              title={tech.name}
-              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-xs hover:shadow-lg hover:shadow-purple-500/10 hover:border-purple-300 transition-all cursor-default group"
-            >
-              <i className={`${tech.icon} text-xl sm:text-2xl leading-none`} />
-              <span className="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-purple-700 transition-colors whitespace-nowrap">
-                {tech.name}
+        <div className="skills__layout">
+          <div className="skills__stage" aria-hidden="true" data-stage="stack" />
+
+          {/* Filter Pills */}
+          <div className="skills__controls">
+            <div role="group" aria-label="Filter skills" className="skills__filters">
+              {GROUPS.map((g) => {
+                const count =
+                  g.id === 'all' ? skills.length : skills.filter((s) => s.category === g.id).length;
+                if (g.id !== 'all' && count === 0) return null;
+                const isSelected = activeGroup === g.id;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    className="skills__filter"
+                    aria-pressed={isSelected}
+                    aria-controls="skills-grid"
+                    data-group={g.id}
+                    style={{ '--dot': g.dot }}
+                    onClick={() => setActiveGroup(g.id)}
+                    onMouseEnter={() => {
+                      scrollStore.hoveredSkillRing = g.ringIdx;
+                    }}
+                    onMouseLeave={() => {
+                      scrollStore.hoveredSkillRing = null;
+                    }}
+                  >
+                    <span className="skills__filter-dot" aria-hidden="true" />
+                    <span>{g.label}</span>
+                    <span className="skills__filter-count" aria-hidden="true">
+                      {String(count).padStart(2, '0')}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="skills__status">
+              <span className="skills__query" aria-hidden="true">
+                GET /skills{activeGroup !== 'all' ? `?category=${activeGroup}` : ''}
               </span>
-            </motion.div>
-          ))}
-        </div>
+              <span className="skills__count" aria-live="polite" aria-atomic="true">
+                Showing {filtered.length} skills
+              </span>
+            </p>
+          </div>
 
+          {/* Skills Grid */}
+          <ul id="skills-grid" className="skills__grid">
+            {filtered.map((skill, idx) => {
+              const meta = getGroupMeta(skill.category);
+              const Icon = ICON_MAP[skill.icon] || Code;
+              const isCore = CORE_NAMES.has(skill.name);
+              return (
+                <li key={skill.name + idx} className="skills__cell">
+                  <div
+                    className="skills__chip"
+                    data-core={isCore ? '' : undefined}
+                    style={{ '--chip-accent': meta.dot, '--chip-brand': meta.dot }}
+                    onMouseEnter={() => {
+                      scrollStore.hoveredSkillRing = meta.ringIdx;
+                    }}
+                    onMouseLeave={() => {
+                      scrollStore.hoveredSkillRing = null;
+                    }}
+                  >
+                    <span className="skills__icon">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span className="skills__text">
+                      <span className="skills__name">{skill.name}</span>
+                      <span className="skills__group">
+                        {meta.label} · {skill.proficiency}%
+                      </span>
+                    </span>
+                    {isCore && <span className="skills__badge">CORE</span>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Ring Legend */}
+          <figure className="skills__legend">
+            <div className="skills__legend-head">
+              <p className="skills__legend-title">Ring legend</p>
+              <p className="skills__legend-order">
+                Request order
+                <ArrowDown className="w-3 h-3" />
+              </p>
+            </div>
+            <div className="skills__legend-body">
+              <svg className="skills__legend-svg" viewBox="0 0 120 136" aria-hidden="true" focusable="false">
+                <path className="skills__legend-axis" d="M60 3V133" />
+                {[
+                  { cy: 23, color: '#5CC8FF' },
+                  { cy: 53, color: '#A8E05F' },
+                  { cy: 83, color: '#C5CFDA' },
+                  { cy: 113, color: '#34E58C' },
+                ].map((r) => (
+                  <g key={r.cy} className="skills__ring" style={{ '--ring': r.color }}>
+                    <ellipse className="skills__ring-fill" cx="60" cy={r.cy} rx="48" ry="9" />
+                    <path className="skills__ring-back" d={`M12 ${r.cy}A48 9 0 0 1 108 ${r.cy}`} />
+                  </g>
+                ))}
+                <circle className="skills__legend-packet" cx="60" cy="10" r="3.2" />
+                {[
+                  { cy: 23, color: '#5CC8FF' },
+                  { cy: 53, color: '#A8E05F' },
+                  { cy: 83, color: '#C5CFDA' },
+                  { cy: 113, color: '#34E58C' },
+                ].map((r) => (
+                  <path
+                    key={`f-${r.cy}`}
+                    className="skills__ring-front"
+                    style={{ '--ring': r.color }}
+                    d={`M108 ${r.cy}A48 9 0 0 1 12 ${r.cy}`}
+                  />
+                ))}
+              </svg>
+
+              <ol className="skills__legend-list">
+                <li className="skills__legend-row" style={{ '--ring': '#5CC8FF' }}>
+                  <span className="sm:hidden w-2.5 h-2.5 rounded-full bg-[#5CC8FF] shrink-0" aria-hidden="true" />
+                  <span className="skills__legend-num">01</span>
+                  <span className="skills__legend-tech">React / Next</span>
+                  <ArrowRight className="w-3 h-3 skills__legend-arrow" />
+                  <span className="skills__legend-groups">Frontend UI</span>
+                </li>
+                <li className="skills__legend-row" style={{ '--ring': '#A8E05F' }}>
+                  <span className="sm:hidden w-2.5 h-2.5 rounded-full bg-[#A8E05F] shrink-0" aria-hidden="true" />
+                  <span className="skills__legend-num">02</span>
+                  <span className="skills__legend-tech">Spring / Node</span>
+                  <ArrowRight className="w-3 h-3 skills__legend-arrow" />
+                  <span className="skills__legend-groups">Backend &amp; API</span>
+                </li>
+                <li className="skills__legend-row" style={{ '--ring': '#C5CFDA' }}>
+                  <span className="sm:hidden w-2.5 h-2.5 rounded-full bg-[#C5CFDA] shrink-0" aria-hidden="true" />
+                  <span className="skills__legend-num">03</span>
+                  <span className="skills__legend-tech">Docker / AWS</span>
+                  <ArrowRight className="w-3 h-3 skills__legend-arrow" />
+                  <span className="skills__legend-groups">Cloud &amp; AI</span>
+                </li>
+                <li className="skills__legend-row" style={{ '--ring': '#34E58C' }}>
+                  <span className="sm:hidden w-2.5 h-2.5 rounded-full bg-[#34E58C] shrink-0" aria-hidden="true" />
+                  <span className="skills__legend-num">04</span>
+                  <span className="skills__legend-tech">MySQL / Redis</span>
+                  <ArrowRight className="w-3 h-3 skills__legend-arrow" />
+                  <span className="skills__legend-groups">Database &amp; Cache</span>
+                </li>
+              </ol>
+            </div>
+            <figcaption className="skills__legend-caption">
+              Colours follow one request down the stack — React, Spring Boot, Cloud &amp; Docker, MySQL &amp; Redis.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
-};
-
-export default Skills;
+}

@@ -1,244 +1,299 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, Mail, MapPin, Sparkles, Terminal, CheckCircle2 } from 'lucide-react';
-import confetti from 'canvas-confetti';
-import somnathAvatar from '../assets/somnath.png';
+import React, { useEffect, useState, useRef } from 'react';
+import { ArrowDown, Download, Github, Linkedin, Mail, MoveHorizontal } from 'lucide-react';
+import gsap from 'gsap';
+import { usePrefs, eventBus, scrollStore } from '../context/PrefsContext';
 
-const Hero = ({ profile, stats, onOpenTerminal }) => {
-  const [typedText, setTypedText] = useState('');
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
+const ROLES = [
+  'Java Full Stack Developer',
+  'Spring Boot & Microservices',
+  'Distributed Systems Architect',
+  'React & Modern API Builder',
+];
 
-  const roles = [
-    'Software Engineer (Java & Spring Boot)',
-    'Distributed Systems & Microservices',
-    'Full-Stack Developer (React + Modern APIs)',
-    'High-Concurrency Architecture Specialist',
-  ];
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/_';
 
+const HERO_RINGS = [
+  { label: 'java · spring', color: '#5CC8FF', glow: 'rgba(92, 200, 255, 0.42)', angle: '20deg', time: '8s' },
+  { label: 'react · next', color: '#C5CFDA', glow: 'rgba(197, 207, 218, 0.42)', angle: '117deg', time: '9.7s' },
+  { label: 'redis · sql', color: '#A8E05F', glow: 'rgba(168, 224, 95, 0.42)', angle: '214deg', time: '11.4s' },
+  { label: 'cloud · ai', color: '#34E58C', glow: 'rgba(52, 229, 140, 0.42)', angle: '311deg', time: '13.1s' },
+];
+
+export default function Hero({ profile, onOpenResume }) {
+  const { worldOn, motion } = usePrefs();
+  const [roleText, setRoleText] = useState(ROLES[0]);
+  const sectionRef = useRef(null);
+
+  // Scramble role rotator
   useEffect(() => {
-    const currentRole = roles[roleIndex];
-    let timer;
-    if (isDeleting) {
-      timer = setTimeout(() => {
-        setTypedText(currentRole.substring(0, typedText.length - 1));
-        if (typedText.length === 0) {
-          setIsDeleting(false);
-          setRoleIndex(prev => (prev + 1) % roles.length);
+    if (!motion) return;
+    let roleIdx = 0;
+    const cycle = () => {
+      roleIdx = (roleIdx + 1) % ROLES.length;
+      const target = ROLES[roleIdx];
+      let step = 0;
+      const timer = setInterval(() => {
+        step += 1;
+        const settled = Math.floor((step / 18) * target.length);
+        const scrambled = target
+          .split('')
+          .map((ch, i) => {
+            if (ch === ' ') return ' ';
+            if (i < settled) return ch;
+            return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+          })
+          .join('');
+        setRoleText(scrambled);
+        if (step >= 18) {
+          setRoleText(target);
+          clearInterval(timer);
         }
-      }, 25);
+      }, 32);
+    };
+    const interval = setInterval(cycle, 3400);
+    return () => clearInterval(interval);
+  }, [motion]);
+
+  // GSAP intro triggered after boot-loader
+  useEffect(() => {
+    if (!motion) return;
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const runIntro = () => {
+      const items = el.querySelectorAll('[data-hero-item]');
+      const chars = el.querySelectorAll('[data-split-char]');
+      gsap.fromTo(
+        chars,
+        { opacity: 0, y: 28, rotateX: -85 },
+        { opacity: 1, y: 0, rotateX: 0, duration: 0.95, stagger: 0.022, ease: 'expo.out', clearProps: 'transform' }
+      );
+      items.forEach((item) => {
+        const delay = parseFloat(item.getAttribute('data-hero-item') || '0.2');
+        gsap.fromTo(
+          item,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.75, delay, ease: 'power3.out', clearProps: 'transform' }
+        );
+      });
+    };
+
+    if (scrollStore.heroStarted) {
+      runIntro();
     } else {
-      timer = setTimeout(() => {
-        setTypedText(currentRole.substring(0, typedText.length + 1));
-        if (typedText.length === currentRole.length) {
-          setTimeout(() => setIsDeleting(true), 2400);
-        }
-      }, 60);
+      return eventBus.on('hero:start', runIntro);
     }
-    return () => clearTimeout(timer);
-  }, [typedText, isDeleting, roleIndex]);
+  }, [motion]);
 
-  const triggerConfetti = (e) => {
-    const rect = e?.currentTarget?.getBoundingClientRect();
-    const x = rect ? (rect.left + rect.width / 2) / window.innerWidth : 0.5;
-    const y = rect ? (rect.top + rect.height / 2) / window.innerHeight : 0.5;
-
-    confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { x, y },
-      colors: ['#2563EB', '#4F46E5', '#7C3AED', '#10B981', '#F59E0B']
-    });
+  const handleScrollToWork = (e) => {
+    e.preventDefault();
+    const target = document.getElementById('work');
+    if (scrollStore.lenis && target) {
+      scrollStore.lenis.scrollTo(target, { duration: 1.05 });
+    } else {
+      target?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
-  const marqueeItems = [
-    { label: 'Java 17/21', icon: '☕' },
-    { label: 'Spring Boot 3.x', icon: '🍃' },
-    { label: 'Microservices & REST', icon: '⚡' },
-    { label: 'Redis Distributed Locks', icon: '🛡️' },
-    { label: 'MySQL & PostgreSQL', icon: '🗄️' },
-    { label: 'React.js & Next.js', icon: '⚛️' },
-    { label: 'Docker & Kubernetes', icon: '🐳' },
-    { label: 'AWS & Cloud Systems', icon: '☁️' },
-    { label: 'MIT ADT Hackathon Top 7', icon: '🏆' },
-    { label: 'VIT APEX Top 50 of 2.3k', icon: '🏅' },
-  ];
+  const firstName = 'Somnath'.split('');
+  const lastName = 'Jamadar'.split('');
 
   return (
-    <section id="hero" className="relative min-h-screen pt-20 pb-10 lg:pt-24 lg:pb-14 flex flex-col justify-center overflow-hidden">
-      
-      {/* Dynamic Animated Floating Background Blobs */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-20 -left-20 w-96 h-96 bg-blue-400/15 rounded-full blur-3xl animate-float-slow" />
-        <div className="absolute top-1/3 -right-20 w-[420px] h-[420px] bg-purple-400/15 rounded-full blur-3xl animate-float-reverse" />
-        <div className="absolute -bottom-20 left-1/3 w-96 h-96 bg-emerald-400/12 rounded-full blur-3xl animate-float" />
-      </div>
+    <section
+      ref={sectionRef}
+      id="home"
+      className="hero"
+      data-section="home"
+      data-station="core"
+      data-station-side="1"
+      aria-labelledby="hero-title"
+    >
+      <div className="hero__inner container-x">
+        <div className="hero__grid grid items-center lg:grid-cols-[1.25fr_1fr]">
+          {/* Left Copy */}
+          <div className="hero__copy">
+            <p className="hero__status chip" data-hero-anim="true" data-hero-item="0.15">
+              <span className="live-dot" aria-hidden="true" />
+              <span className="hero__status-code">200 OK</span>
+              <span className="hero__status-sep" aria-hidden="true" />
+              <span className="hero__status-text">Open to Full-Time SDE Roles · Pune / Remote</span>
+            </p>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex-1 flex flex-col justify-center">
-        <div className="flex flex-col items-center w-full py-4">
+            <p className="t-eyebrow hero__eyebrow" data-hero-anim="true" data-hero-item="0.25">
+              Java · Spring Boot · Full-Stack · SPPU ({profile?.cgpa || '8.04'} CGPA)
+            </p>
 
-          {/* Hero Content — Full Width */}
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="w-full max-w-3xl space-y-6 text-center"
-          >
-            {/* Status badge with animated radar beacon */}
-            <motion.div 
-              whileHover={{ scale: 1.03 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-200 bg-emerald-50/90 shadow-xs text-xs font-semibold text-emerald-700 backdrop-blur-md cursor-default"
-            >
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+            <h1 id="hero-title" className="split-headline t-h1 hero__title" data-hero-anim="">
+              <span className="sr-only">Somnath Jamadar</span>
+              <span className="split-headline__visual" aria-hidden="true">
+                <span className="split-headline__line" data-split-line="0" style={{ '--l': 0 }}>
+                  <span className="split-headline__word">
+                    {firstName.map((ch, idx) => (
+                      <span key={idx} className="split-headline__char" data-split-char="" style={{ '--k': idx }}>
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+                <span
+                  className="split-headline__line split-headline__line--gradient lg:ml-[8vw]"
+                  data-split-line="1"
+                  style={{ '--l': 1, '--cn': lastName.length }}
+                >
+                  <span className="split-headline__word">
+                    {lastName.map((ch, idx) => (
+                      <span
+                        key={idx}
+                        className="split-headline__char"
+                        data-split-char=""
+                        style={{ '--k': idx, '--ci': idx }}
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                </span>
               </span>
-              <span>Open to Full-Time SDE Roles · Immediate Joiner</span>
-              <span className="hidden sm:inline text-emerald-400">•</span>
-              <span className="hidden sm:inline text-slate-500 font-mono text-[11px]">Pune / Remote / Relocation</span>
-            </motion.div>
+            </h1>
 
-            {/* Heading & Profile avatar */}
-            <div className="space-y-4 flex flex-col items-center">
-              {/* Profile Avatar positioned on top above the name */}
-              <motion.div 
-                whileHover={{ scale: 1.05 }}
-                className="relative shrink-0"
-              >
-                {/* Ambient glow behind avatar */}
-                <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-500 to-purple-500 opacity-60 blur-lg animate-pulse-slow pointer-events-none" />
+            <p className="hero__role" data-hero-anim="true" data-hero-item="0.55">
+              <span className="hero__role-prompt" aria-hidden="true">
+                &gt;
+              </span>
+              <span className="scramble hero__role-text">{roleText}</span>
+              <span className="hero__caret" aria-hidden="true" />
+            </p>
 
-                {/* Circular Avatar container */}
-                <div className="relative p-1 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-500 to-purple-500 shadow-xl shadow-blue-500/25">
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-white ring-2 ring-white/90">
-                    <img
-                      src={somnathAvatar}
-                      alt="Somnath Jamadar"
-                      className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-500 rounded-full"
-                    />
+            <p className="t-narration hero__narration" data-hero-anim="true" data-hero-item="0.65">
+              I engineer the whole request — from the UI click to distributed Spring Boot services, Redis locks, and back.
+            </p>
+
+            <div className="hero__actions">
+              <div className="hero__ctas" data-hero-anim="true" data-hero-item="0.75">
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="btn btn-primary"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download résumé</span>
+                </button>
+                <a href="#work" onClick={handleScrollToWork} className="btn btn-ghost hero__ghost">
+                  <span>View my work</span>
+                  <ArrowDown className="w-4 h-4 hero__ghost-icon" />
+                </a>
+              </div>
+
+              <ul className="hero__socials" aria-label="Social profiles" data-hero-anim="true" data-hero-item="0.9">
+                <li>
+                  <a
+                    className="btn btn-icon hero__social"
+                    href={profile?.linkedin_url || 'https://www.linkedin.com/in/somnath-jamadar'}
+                    aria-label="LinkedIn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="btn btn-icon hero__social"
+                    href={profile?.github_url || 'https://github.com/somnath-jamadar09'}
+                    aria-label="GitHub"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="btn btn-icon hero__social"
+                    href={`mailto:${profile?.email || 'jamadarsomnath0930@gmail.com'}`}
+                    aria-label="Email"
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Right 3D Stage & CSS Fallback */}
+          <div className="hero__stage">
+            <div
+              className="hero__grab"
+              data-world-grab=""
+              data-cursor="drag"
+              onClick={() => eventBus.emit('core:request')}
+              aria-hidden="true"
+            />
+            <div className="hero__visual" aria-hidden="true">
+              <div className={`hero__art ${worldOn ? 'is-hidden' : ''}`}>
+                <div className="hero__art-in" data-hero-anim="true">
+                  <div className="hero__float">
+                    <div className="hero__halo" />
+                    <div className="hero__floor" />
+                    <div className="hero__beam">
+                      <span className="hero__beam-pulse" />
+                    </div>
+                    <div className="hero__rings">
+                      {HERO_RINGS.map((ring, idx) => (
+                        <div
+                          key={ring.label}
+                          className="hero__ring"
+                          style={{
+                            '--i': idx,
+                            '--c': ring.color,
+                            '--c-glow': ring.glow,
+                            '--a': ring.angle,
+                            '--t': ring.time,
+                          }}
+                        >
+                          <span className="hero__ring-disc">
+                            <span className="hero__ring-orbit">
+                              <span className="hero__packet" />
+                            </span>
+                          </span>
+                          <span className="hero__ring-label">{ring.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="hero__mono">
+                      {[11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((layer) => (
+                        <span
+                          key={layer}
+                          className="hero__mono-layer hero__mono-slab"
+                          style={{
+                            '--i': layer,
+                            '--c': `rgb(${5 + (11 - layer)}, ${8 + (11 - layer) * 11}, ${14 + (11 - layer) * 6})`,
+                          }}
+                        />
+                      ))}
+                      <span className="hero__mono-layer hero__mono-face" style={{ '--i': 0 }}>
+                        <span className="hero__mono-face-fill" />
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <span className="absolute bottom-0 right-0 sm:bottom-0.5 sm:right-0.5 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow-md flex items-center justify-center z-10">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-                </span>
-              </motion.div>
-
-              {/* Title & Role Tag */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-center gap-2">
-                  <span className="text-slate-500 text-xs sm:text-sm font-medium tracking-wide uppercase">Software Engineer</span>
-                  <span className="px-2 py-0.5 rounded-md bg-blue-100 text-blue-700 text-[10px] font-mono font-bold">SPPU '26</span>
-                </div>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                  Somnath Jamadar
-                </h1>
               </div>
 
-              {/* Animated Typed role */}
-              <div className="min-h-[2.75rem] flex items-center justify-center pt-0.5">
-                <div className="inline-flex items-center px-4 py-2 rounded-xl bg-slate-100/80 border border-slate-200/80 shadow-inner">
-                  <span className="text-blue-600 font-mono font-bold mr-2 text-base sm:text-lg">&gt;</span>
-                  <p className="text-sm sm:text-base lg:text-lg font-mono text-slate-800 font-semibold">
-                    <span>{typedText}</span>
-                    <span className="inline-block w-2 h-4 sm:h-5 ml-1 bg-blue-600 animate-pulse align-middle" />
-                  </p>
-                </div>
-              </div>
+              <p className={`hero__hint ${worldOn ? 'is-on' : ''}`}>
+                <MoveHorizontal className="w-3.5 h-3.5" />
+                <span>drag the core</span>
+              </p>
             </div>
-
-
-
-            {/* Location & Quick Badges */}
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 font-mono justify-center">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700">
-                <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                <span>Pune, Maharashtra, India</span>
-              </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Notice Period: 0 Days (Immediate)</span>
-              </span>
-            </div>
-
-            {/* CTA Buttons with Spring animations */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 pt-2">
-              <motion.a
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                href="#projects"
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white shadow-lg shadow-blue-500/25 transition-all"
-                style={{ background: 'linear-gradient(135deg, #2563EB 0%, #4F46E5 100%)' }}
-              >
-                <span>Explore Featured Projects</span>
-                <ArrowRight className="w-4 h-4 animate-bounce-subtle" />
-              </motion.a>
-
-              <motion.a
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                href="#contact"
-                onClick={triggerConfetti}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-slate-800 bg-white border border-slate-300 hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-700 shadow-sm transition-all"
-              >
-                <Mail className="w-4 h-4 text-blue-600" />
-                <span>Get in Touch</span>
-                <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin-slow" />
-              </motion.a>
-
-              {onOpenTerminal && (
-                <motion.button
-                  whileHover={{ scale: 1.03, y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={onOpenTerminal}
-                  className="hidden md:flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl font-mono text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all"
-                  title="Run interactive terminal simulation"
-                >
-                  <Terminal className="w-4 h-4 text-blue-600" />
-                  <span>Interactive CLI</span>
-                </motion.button>
-              )}
-            </div>
-
-            {/* Social links */}
-            <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500 font-mono pt-1">
-              <a href={profile?.github_url || 'https://github.com/somnath-jamadar09'} target="_blank" rel="noreferrer"
-                className="flex items-center gap-1.5 text-slate-600 hover:text-blue-600 transition-colors font-medium">
-                <Github className="w-4 h-4" />
-                <span>github.com/somnath-jamadar09</span>
-              </a>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <a href={profile?.linkedin_url || 'https://www.linkedin.com/in/somnath-jamadar'} target="_blank" rel="noreferrer"
-                className="flex items-center gap-1.5 text-slate-600 hover:text-blue-600 transition-colors font-medium">
-                <Linkedin className="w-4 h-4 text-blue-600" />
-                <span>linkedin.com/in/somnath-jamadar</span>
-              </a>
-            </div>
-          </motion.div>
-
-
-        </div>
-
-        {/* Infinite Tech Marquee Banner */}
-        <div className="w-full mt-6 pt-4 border-t border-slate-200/80 overflow-hidden relative">
-          <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-          
-          <div className="flex items-center gap-3 animate-marquee">
-            {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 shadow-2xs text-xs font-mono font-medium text-slate-700 whitespace-nowrap hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700 transition-colors"
-              >
-                <span>{item.icon}</span>
-                <span>{item.label}</span>
-              </div>
-            ))}
           </div>
         </div>
+      </div>
 
+      <div className="hero__cue" aria-hidden="true" data-hero-anim="true" data-hero-item="1.05">
+        <span className="hero__cue-text">scroll to descend</span>
+        <span className="hero__drip">
+          <span className="hero__drip-line" />
+        </span>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

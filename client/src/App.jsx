@@ -1,22 +1,47 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import { PrefsProvider, usePrefs, SECTIONS, scrollStore } from './context/PrefsContext';
+import Fallback2D from './components/Fallback2D';
+import BootLoader from './components/BootLoader';
+import CustomCursor from './components/CustomCursor';
+import Toaster from './components/Toaster';
 import Navbar from './components/Navbar';
+import ChapterRail from './components/ChapterRail';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
-import Projects from './components/Projects';
-import ArchitectureVisualizer from './components/ArchitectureVisualizer';
 import Skills from './components/Skills';
+import Projects from './components/Projects';
 import ExperienceTimeline from './components/ExperienceTimeline';
 import HackathonsCertificates from './components/HackathonsCertificates';
+import EducationSection from './components/EducationSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import ParticleBackground from './components/ParticleBackground';
-import InteractiveTerminal from './components/InteractiveTerminal';
+import ResumeModal from './components/ResumeModal';
+import ArchitectureVisualizer from './components/ArchitectureVisualizer';
+import MessagesViewerModal from './components/MessagesViewerModal';
+
 import { api } from './services/api';
 import { resumeData } from './data/resumeData';
-import { Terminal, Sparkles } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
-function App() {
+gsap.registerPlugin(ScrollTrigger);
+
+const LazyWorldCanvas = lazy(() => import('./components/WorldCanvas'));
+
+function WorldHost() {
+  const { worldOn } = usePrefs();
+  if (!worldOn) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyWorldCanvas />
+    </Suspense>
+  );
+}
+
+function PortfolioShell() {
+  const { motion, finePointer } = usePrefs();
   const [profile, setProfile] = useState(resumeData.profile);
   const [skills, setSkills] = useState(resumeData.skills);
   const [projects, setProjects] = useState(resumeData.projects);
@@ -25,22 +50,25 @@ function App() {
   const [achievements, setAchievements] = useState(resumeData.achievements);
   const [certifications, setCertifications] = useState(resumeData.certifications);
   const [stats, setStats] = useState(resumeData.stats);
-  const [terminalOpen, setTerminalOpen] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
+
+  const [activeSection, setActiveSection] = useState('home');
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [archOpen, setArchOpen] = useState(false);
+  const [messagesOpen, setMessagesOpen] = useState(false);
+
+  const progressBarRef = useRef(null);
 
   const loadData = async () => {
     try {
       api.logVisit('home');
-      const [
-        pData, sData, projData, expData, eduData, achData, statsData
-      ] = await Promise.allSettled([
+      const [pData, sData, projData, expData, eduData, achData, statsData] = await Promise.allSettled([
         api.getProfile(),
         api.getSkills(),
         api.getProjects(),
         api.getExperience(),
         api.getEducation(),
         api.getAchievements(),
-        api.getStats()
+        api.getStats(),
       ]);
 
       if (pData.status === 'fulfilled' && pData.value) setProfile(pData.value);
@@ -53,7 +81,7 @@ function App() {
         setCertifications(achData.value.certifications || resumeData.certifications);
       }
       if (statsData.status === 'fulfilled' && statsData.value) {
-        setStats(prev => ({ ...prev, ...statsData.value }));
+        setStats((prev) => ({ ...prev, ...statsData.value }));
       }
     } catch (err) {
       console.warn('Error syncing backend data:', err);
@@ -62,127 +90,164 @@ function App() {
 
   useEffect(() => {
     loadData();
-
-    // Mouse movement tracker for dynamic white background illumination
-    const handleMouseMove = (e) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-
-    // Keyboard shortcut for CLI: backtick / tilde
-    const handleKeyDown = (e) => {
-      if (e.key === '`' || e.key === '~') {
-        e.preventDefault();
-        setTerminalOpen(prev => !prev);
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
   }, []);
 
+  // Lenis smooth scroll + GSAP ScrollTrigger + progress / active section sync
+  useEffect(() => {
+    let lenis = null;
+    let rafCallback = null;
+
+    const updateScrollMetrics = () => {
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const y = window.scrollY;
+      const p = Math.max(0, Math.min(1, y / maxScroll));
+      scrollStore.progress = p;
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${p})`;
+      }
+
+      // Active section detection
+      const midY = window.innerHeight * 0.42;
+      let current = 'home';
+      for (const sec of SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= midY && rect.bottom >= 80) {
+          current = sec.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    if (motion) {
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      scrollStore.lenis = lenis;
+
+      lenis.on('scroll', () => {
+        ScrollTrigger.update();
+        updateScrollMetrics();
+      });
+
+      rafCallback = (time) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(rafCallback);
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      window.addEventListener('scroll', updateScrollMetrics, { passive: true });
+    }
+
+    updateScrollMetrics();
+
+    const onPointerMove = (e) => {
+      if (!finePointer) return;
+      scrollStore.pointer.x = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+      scrollStore.pointer.y = -((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('resize', updateScrollMetrics, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateScrollMetrics);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('resize', updateScrollMetrics);
+      if (rafCallback) gsap.ticker.remove(rafCallback);
+      if (lenis) {
+        lenis.destroy();
+        scrollStore.lenis = null;
+      }
+    };
+  }, [motion, finePointer]);
+
   return (
-    <div className="min-h-screen text-slate-900 bg-white relative font-sans selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
-      
-      {/* Dynamic Interactive Particle Canvas */}
-      <ParticleBackground />
+    <>
+      <a href="#main" className="skip-link sr-only-focusable">
+        Skip to content
+      </a>
 
-      {/* Interactive Cursor Spotlight illumination */}
-      <div 
-        className="fixed inset-0 pointer-events-none z-0 transition-opacity duration-300 hidden md:block"
-        style={{
-          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(99, 102, 241, 0.07), transparent 75%)`
-        }}
-      />
+      <Fallback2D />
+      <WorldHost />
 
-      {/* Floating Animated Mesh Gradients on Pure White Surface */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Soft Indigo / Blue Orb */}
-        <div className="absolute top-0 left-1/4 w-[400px] sm:w-[650px] h-[400px] sm:h-[650px] bg-gradient-to-br from-blue-200/35 to-indigo-200/25 rounded-full blur-[100px] sm:blur-[140px] animate-pulse-slow" />
-        
-        {/* Soft Violet / Purple Orb */}
-        <div className="absolute bottom-1/4 right-1/4 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-gradient-to-tr from-purple-200/30 to-pink-200/20 rounded-full blur-[90px] sm:blur-[130px] animate-float-slow" style={{ animationDelay: '2s' }} />
-        
-        {/* Soft Emerald / Teal Orb */}
-        <div className="absolute top-1/2 left-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-emerald-200/20 rounded-full blur-[80px] sm:blur-[120px] animate-float-reverse" />
-        
-        {/* Soft Amber Accent Orb */}
-        <div className="absolute top-3/4 right-10 w-[250px] sm:w-[450px] h-[250px] sm:h-[450px] bg-amber-200/20 rounded-full blur-[80px] sm:blur-[110px] animate-float" />
-        
-        {/* Crisp Light Grid Pattern */}
-        <div className="bg-grid-pattern-light absolute inset-0 opacity-80" />
+      <div className="scroll-progress" aria-hidden="true">
+        <div ref={progressBarRef} className="scroll-progress__bar" />
       </div>
 
-      {/* Navigation */}
-      <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
+      <Navbar
+        activeSection={activeSection}
+        onOpenResume={() => setResumeOpen(true)}
+        onOpenArchitecture={() => setArchOpen(true)}
+      />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10">
+      <main id="main" className="relative z-[1]">
         <Hero
           profile={profile}
-          stats={stats}
-          onOpenTerminal={() => setTerminalOpen(true)}
+          onOpenResume={() => setResumeOpen(true)}
         />
 
         <AboutSection
           profile={profile}
           stats={stats}
+          onOpenResume={() => setResumeOpen(true)}
+          onOpenArchitecture={() => setArchOpen(true)}
         />
-
-        <Projects projects={projects} />
-
-        <ArchitectureVisualizer />
 
         <Skills skills={skills} />
 
-        <ExperienceTimeline
-          experiences={experiences}
-          education={education}
+        <Projects
+          projects={projects}
+          onOpenArchitecture={() => setArchOpen(true)}
         />
+
+        <ExperienceTimeline experiences={experiences} />
 
         <HackathonsCertificates
           achievements={achievements}
           certifications={certifications}
         />
 
+        <EducationSection education={education} />
+
         <ContactSection
+          profile={profile}
           onMessageSent={loadData}
+          onOpenMessages={() => setMessagesOpen(true)}
         />
       </main>
 
-      <Footer stats={stats} />
+      <ChapterRail activeSection={activeSection} />
 
-      {/* Floating Animated CLI Terminal Trigger Button */}
-      <motion.button
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 1, type: 'spring' }}
-        whileHover={{ scale: 1.08, y: -3 }}
-        whileTap={{ scale: 0.94 }}
-        onClick={() => setTerminalOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-200/90 text-slate-800 shadow-xl shadow-slate-200/80 hover:shadow-2xl hover:border-blue-300 hover:text-blue-600 font-mono text-xs font-semibold backdrop-blur-md group"
-        title="Launch Interactive Terminal (Press ~)"
-      >
-        <div className="relative">
-          <Terminal className="w-4 h-4 text-blue-600 group-hover:rotate-12 transition-transform" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-        </div>
-        <span className="font-bold">Terminal CLI</span>
-        <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">~</span>
-      </motion.button>
-
-      {/* Interactive Terminal Modal */}
-      <InteractiveTerminal
-        isOpen={terminalOpen}
-        onClose={() => setTerminalOpen(false)}
+      <Footer
+        profile={profile}
+        stats={stats}
+        onOpenResume={() => setResumeOpen(true)}
+        onOpenArchitecture={() => setArchOpen(true)}
+        onOpenMessages={() => setMessagesOpen(true)}
       />
 
-    </div>
+      <Toaster />
+      <CustomCursor />
+      <BootLoader />
+
+      {/* Interactive Modals */}
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+      <ArchitectureVisualizer isOpen={archOpen} onClose={() => setArchOpen(false)} />
+      <MessagesViewerModal isOpen={messagesOpen} onClose={() => setMessagesOpen(false)} />
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <PrefsProvider>
+      <PortfolioShell />
+    </PrefsProvider>
+  );
+}

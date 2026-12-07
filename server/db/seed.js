@@ -21,16 +21,16 @@ const seedData = async () => {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         'Somnath Jamadar',
-        'Full-Stack & Backend Engineer | Java & Spring Boot Specialist',
-        'Final-year Computer Engineering student at SPPU (CGPA 8.00+) crafting resilient distributed systems, high-throughput Spring Boot microservices, and responsive web applications.',
+        'Java Full Stack Developer | Bachelor of Engineering (CSE)',
+        'Final-year B.E. (CSE) Java Full Stack Developer at SPPU (8.04 CGPA) building RESTful APIs with Spring Boot, Spring Security, JWT, Hibernate/JPA, MySQL, Redis, and React.js frontends.',
         'jamadarsomnath0930@gmail.com',
         '+91 9545737051',
         'Pune, Maharashtra, India',
-        '8.00+',
+        '8.04',
         'https://github.com/somnath-jamadar09',
         'https://www.linkedin.com/in/somnath-jamadar',
-        'Final-year Computer Engineering student at SPPU (CGPA 8.00+). Works with Core Java, Spring Boot, Spring MVC, Hibernate/JPA, and REST APIs on the backend, React.js on the frontend, and has a solid DSA-in-Java base. Reached the finals in two hackathons; interned in full stack development and machine learning.',
-        'Passionate Software Engineer specializing in scalable backend architectures, distributed systems, and modern full-stack web applications. Experienced in developing enterprise-grade systems with Spring Boot, ACID-compliant transactional flows, Redis caching, microservices, and React.js frontends. Reached national-level hackathon finals and delivered high-impact software solutions.'
+        'Final-year B.E. (CSE) Java Full Stack Developer with a strong foundation in Core Java, OOP, Collections and Exception Handling, building RESTful APIs with Spring Boot, Spring MVC, Spring Security, JWT, Hibernate/JPA and MySQL, plus MongoDB, PostgreSQL and Redis. Experienced in React.js frontends, API testing with Postman and Swagger, version control with Git/GitHub, and Docker / Docker Compose deployment.',
+        'Top 7 finalist at Devfusion 4.O (IIT Bombay) and finalist in multiple national hackathons; interned in full stack development (CodSoft) and machine learning (Prodigy Infotech). Seeking a Java Full Stack Engineer role or internship with PPO opportunity.'
       ]
     );
 
@@ -196,25 +196,25 @@ const seedData = async () => {
     // 5. Education
     const education = [
       {
-        degree: 'BE (Computer Engineering)',
-        institution: 'SPPU University (Savitribai Phule Pune University)',
-        duration: '2023 - Present',
-        score: 'CGPA: 8.00+ / 10',
-        details: 'Specialization in Software Engineering, Distributed Systems, Data Structures & Algorithms in Java, Database Management Systems, Computer Networks, and Operating Systems.'
+        degree: 'BE (CSE)',
+        institution: 'Savitribai Phule Pune University (SPPU)',
+        duration: '2023 - 2027 (Expected)',
+        score: '8.04 CGPA',
+        details: 'Specialization in Java Full Stack Engineering, Data Structures & Algorithms (Java), System Design, Database Management Systems, Operating Systems, and Computer Networks.'
       },
       {
-        degree: 'Class 12th HSC Board',
-        institution: 'Maharashtra State Board of Secondary & Higher Secondary Education',
+        degree: 'Class 12th (HSC)',
+        institution: 'Maharashtra State Board (HSC Board)',
         duration: '2021 - 2022',
-        score: null,
+        score: '79.17%',
         details: 'Science Stream (Physics, Chemistry, Mathematics, Computer Science). Built foundational expertise in analytical problem-solving and algorithmic thinking.'
       },
       {
-        degree: 'Class 10th SSC Board',
-        institution: 'Maharashtra State Board of Secondary & Higher Secondary Education',
+        degree: 'Class 10th (SSC)',
+        institution: 'Maharashtra State Board (SSC Board)',
         duration: '2019 - 2020',
-        score: null,
-        details: 'Secondary School Certificate examination with comprehensive foundation across Mathematics, Science, and English.'
+        score: '96.00%',
+        details: 'Secondary School Certificate examination with distinction across Mathematics, Science, and English.'
       }
     ];
 
